@@ -4356,7 +4356,8 @@
     },
     "seo_description": "Помещение с мезонином в ЖК 4YOU. Алматы, Бостандыкский район, проспект Серкебаева, 99, ЖК . Помещение во дворе 4YOU предлагается в аренду с готовым ремонтом. Высокие потолки, несколько мокрых точек и универсальная планировка подходят для офиса,…",
     "transaction_type": "rent",
-    "description_disclosures": []
+    "description_disclosures": [],
+    "hiddenFromCatalog": true
   },
   {
     "id": "64",
@@ -6019,7 +6020,7 @@
     "type_label": "Дом",
     "location": "Алматы, Медеуский район, мкр. Коктобе, ул. Мангистауская, 37",
     "map_url": "https://yandex.ru/map-widget/v1/?um=constructor%3Aa93ee022bb41808c12b55d8fa8e0f413de64460f1fd31b3f892bee7d06c24ac3&source=constructor",
-    "price": 415000000,
+    "price": 400000000,
     "area": 400,
     "area_unit": "м²",
     "plot_size": 9,
