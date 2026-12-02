@@ -2710,12 +2710,12 @@
   },
   {
     "id": "41",
-    "hiddenFromCatalog": true,
+    "hiddenFromCatalog": false,
     "title": "Дом с атриумом и бассейном в Баганашыле",
     "type": "villa",
     "location": "Бостандыкский район, мкр Баганашыл",
     "map_url": "https://yandex.ru/map-widget/v1/?um=constructor%3Ad8987e0f7b338e9b1d58da06712771b64e5b01a9ac9f4820ee10c80bee458239&source=constructor",
-    "price": 540000000,
+    "price": 7000000,
     "old_price": 0,
     "area": 325,
     "plot_size": 8.5,
@@ -2774,8 +2774,10 @@
       "sewer": "Центральная",
       "power": "12 кВт"
     },
-    "seo_description": "Дом с атриумом и бассейном в Баганашыле. Бостандыкский район, мкр Баганашыл. Атриум и панорамные окна определяют архитектуру дома в Баганашыле. Вентилируемый фасад сочетает натуральный мрамор, крупноформатный керамогранит и фактурную штукатурку;…",
-    "description_disclosures": []
+    "seo_description": "Аренда дома с атриумом и бассейном в Баганашыле, Алматы: 325 м², участок 8,5 сотки, две кухни, эксплуатируемая кровля и центральные коммуникации. DARS CAPITAL.",
+    "description_disclosures": [],
+    "transaction_type": "rent",
+    "status_label": "Аренда"
   },
   {
     "id": "39",

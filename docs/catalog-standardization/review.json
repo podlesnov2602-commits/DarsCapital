@@ -449,7 +449,7 @@
   {
     "id": "41",
     "title": "Дом с атриумом и бассейном в Баганашыле",
-    "hidden": true,
+    "hidden": false,
     "words": 114,
     "result": "manual-review",
     "issues": [
@@ -459,7 +459,11 @@
     "sourceCommit": "d41430de8c5d7d8236d336569d4ccf2747d88dc3",
     "editorialRevision": "individual-final-edit-2026-11-24",
     "sectionCount": 3,
-    "disclosures": 0
+    "disclosures": 0,
+    "rentalRevision": "2026-12-02",
+    "notes": [
+      "По запросу владельца объект возвращён в каталог и переведён в аренду за 7 000 000 ₸ в месяц."
+    ]
   },
   {
     "id": "39",
