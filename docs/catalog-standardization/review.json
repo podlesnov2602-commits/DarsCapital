@@ -1124,5 +1124,30 @@
       "https://www.gov.kz/org/almaty/activities/91755?lang=ru&parentId=90981",
       "https://tengrinews.kz/kazakhstan_news/narisovali-dolgi-otklyuchili-god-vodyi-jivut-jiteli-575331/"
     ]
+  },
+  {
+    "id": "117",
+    "title": "Особняк с тремя террасами на Косалка",
+    "hidden": false,
+    "words": 246,
+    "result": "reviewed",
+    "issues": [],
+    "source": "Данные и фотографии владельца от 02.12.2026",
+    "editorialRevision": "new-listing-2026-12-02",
+    "sectionCount": 5,
+    "disclosures": 0,
+    "notes": [
+      "Четыре уровня показаны как 3 жилых этажа и цоколь в соответствии с поэтажным описанием.",
+      "Год постройки не предоставлен и не добавлен.",
+      "Из исходника не перенесено обобщение «все коммуникации центральные»: вода и канализация центральные, отопление газовое.",
+      "Не добавлены неподтверждённые пешеходные расстояния 5-7 минут.",
+      "Противоречивые сведения о покрытии лестницы не конкретизированы.",
+      "Все 9 фотографий доступны и просмотрены; точных дубликатов нет, порядок владельца сохранён."
+    ],
+    "locationSources": [
+      "https://yandex.kz/maps/ru/162/almaty/house/Y08YfwFjQUIFQFppfX51dnhlZQ%3D%3D/",
+      "https://old.adilet.zan.kz/rus/docs/G26RD00003B",
+      "https://kazakhstanhotel.kz/contacts/"
+    ]
   }
 ]
