@@ -576,7 +576,7 @@
   {
     "id": "46",
     "title": "Дом с патио и действующей арендой в Нур Алатау",
-    "hidden": false,
+    "hidden": true,
     "words": 120,
     "result": "manual-review",
     "issues": [
