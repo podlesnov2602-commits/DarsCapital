@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { MapPin, ArrowRight, Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { MapPin, ArrowUpRight, Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import ZoomablePhoto from '../components/ZoomablePhoto';
 import GoogleMapEmbed from '../components/GoogleMapEmbed';
-import { Button } from '../components/ui/button';
+import NotFoundPage from './NotFoundPage';
 import propertiesData from '../data/properties.json';
 import PropertyCard from '../components/PropertyCard';
 import PropertyDescription from '../components/PropertyDescription';
@@ -50,16 +50,7 @@ const PropertyDetail = () => {
   }, [isFullscreenGalleryOpen]);
 
   if (!property) {
-    return (
-      <div className="min-h-screen flex items-center justify-center pt-20">
-        <div className="text-center">
-          <h2 className="text-2xl font-serif text-primary mb-4">Объект не найден</h2>
-          <Link to="/">
-            <Button variant="outline">Вернуться на главную</Button>
-          </Link>
-        </div>
-      </div>
-    );
+    return <NotFoundPage title="Объект не найден" text="Возможно, объект уже продан или ссылка устарела. Посмотрите актуальную коллекцию." />;
   }
 
 
@@ -171,7 +162,7 @@ const PropertyDetail = () => {
         </div>
       )}
 
-          <header className="estate-property-heading">              <div className="mb-6 flex items-center gap-2 text-accentblue text-sm uppercase tracking-widest font-semibold">
+          <header className="estate-property-heading">              <div className="mb-6 flex items-center gap-2 text-[#8A6A35] text-sm uppercase tracking-widest font-semibold">
                 <span>{property.type_label || currentPropertyType.label}</span>
               </div>
 
@@ -231,19 +222,15 @@ const PropertyDetail = () => {
                 <h2 className="estate-consultant-title">Индивидуальный просмотр</h2>
 
                 <p className="estate-viewing-note">Свяжитесь с консультантом, чтобы уточнить детали и выбрать удобное время просмотра.</p><div className="space-y-4 mb-8">
-                  <a href={`https://wa.me/77077157249?text=${encodeURIComponent(`Здравствуйте! Хочу записаться на просмотр объекта № ${property.id}: ${property.title}`)}`} target="_blank" rel="noopener noreferrer" className="block w-full">
-                    <Button className="w-full bg-[#25D366] hover:bg-[#1EBE5A] text-white rounded-none py-6 uppercase tracking-widest text-sm transition-all duration-300 shadow-[0_10px_24px_rgba(37,211,102,0.35)]">
-                      Записаться на просмотр
-                    </Button>
+                  <a href={`https://wa.me/77077157249?text=${encodeURIComponent(`Здравствуйте! Хочу записаться на просмотр объекта № ${property.id}: ${property.title}`)}`} target="_blank" rel="noopener noreferrer" className="estate-cta-button estate-cta-whatsapp">
+                    Записаться на просмотр
                   </a>
                 </div>
 
                 <div className="border-t border-border pt-8">
-                  <h4 className="text-xl font-serif text-primary mb-6">Связаться с консультантом</h4>
-                  <a href="tel:+77077157249" className="block w-full">
-                    <Button className="w-full rounded-none py-6 uppercase tracking-widest text-sm transition-all duration-300 bg-accentblue text-white hover:bg-accentblue-hover shadow-[0_10px_24px_rgba(23,92,211,0.28)]">
-                      Позвонить
-                    </Button>
+                  <h3 className="text-xl font-serif text-primary mb-6">Связаться с консультантом</h3>
+                  <a href="tel:+77077157249" className="estate-cta-button estate-cta-call">
+                    Позвонить
                   </a>
                 </div>
               </div>
@@ -255,28 +242,14 @@ const PropertyDetail = () => {
 
       {/* Similar Properties */}
       {similarProperties.length > 0 && (
-        <section className="py-20 bg-muted">
-          <div className="container mx-auto px-4 md:px-8">
-            <div className="mb-12 flex flex-col md:flex-row gap-4 md:gap-0 justify-between md:items-end">
-              <div>
-                <h2 className="text-3xl font-serif text-primary mb-2">Похожие объекты</h2>
-                <div className="w-16 h-px bg-border"></div>
-              </div>
-              <Link to={currentPropertyType.path} className="hidden md:flex items-center text-sm uppercase tracking-widest font-semibold text-accentblue hover:text-accentblue-hover transition-colors">
-                Смотреть все <ArrowRight size={16} className="ml-2" />
-              </Link>
+        <section className="estate-similar">
+          <div className="estate-section">
+            <div className="estate-section-heading" data-reveal>
+              <div><p className="estate-eyebrow">КОЛЛЕКЦИЯ</p><h2>Похожие объекты</h2></div>
+              <Link to={currentPropertyType.path} className="estate-text-link">Смотреть все <ArrowUpRight size={18} /></Link>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {similarProperties.map(simProp => <PropertyCard key={simProp.id} property={simProp}/>)}
-            </div>
-
-            <div className="mt-8 text-center md:hidden">
-              <Link to={currentPropertyType.path}>
-                <Button variant="outline" className="w-full border-accentblue text-accentblue hover:bg-accentblue hover:text-white">
-                  Смотреть все
-                </Button>
-              </Link>
+            <div className="estate-grid">
+              {similarProperties.map((simProp, i) => <PropertyCard key={simProp.id} property={simProp} index={i}/>)}
             </div>
           </div>
         </section>

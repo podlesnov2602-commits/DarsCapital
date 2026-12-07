@@ -5,7 +5,7 @@ const PrivacyPolicyPage = () => {
     <div className="w-full bg-[#F5F7FA] pt-24 md:pt-28 pb-16 md:pb-20">
       <div className="container mx-auto max-w-5xl px-4 md:px-8">
         <div className="rounded-sm border border-[#DFE6EF] bg-white p-6 md:p-10 shadow-[0_12px_30px_rgba(12,31,64,0.06)]">
-          <p className="text-xs uppercase tracking-[0.2em] text-accentblue">DARS CAPITAL</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-[#8A6A35]">DARS CAPITAL</p>
           <h1 className="mt-3 text-3xl md:text-4xl font-serif text-primary">Политика конфиденциальности</h1>
           <p className="mt-4 text-sm text-[#667085]">
             Дата вступления в силу: 11 апреля 2026 года.
