@@ -35,7 +35,7 @@ const GoogleMapEmbed = ({
           href={openUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex text-xs uppercase tracking-wider text-[#8A6A35] hover:text-[#6E5428]"
+          className="inline-flex text-xs uppercase tracking-wider text-[#175CD3] hover:text-[#1449A8]"
         >
           Открыть в Яндекс Карты
         </a>
@@ -59,7 +59,7 @@ const GoogleMapEmbed = ({
           href={openUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex text-sm uppercase tracking-wider text-[#8A6A35] hover:text-[#6E5428]"
+          className="inline-flex text-sm uppercase tracking-wider text-[#175CD3] hover:text-[#1449A8]"
         >
           Открыть в Яндекс Карты
         </a>
