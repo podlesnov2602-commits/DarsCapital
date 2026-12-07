@@ -6,6 +6,7 @@ import { Toaster } from 'sonner';
 import '@/App.css';
 import './index.css';
 import './styles/estate.css';
+import './styles/luxury.css';
 
 // Components
 import Layout from './components/Layout';
@@ -17,6 +18,7 @@ import PropertyDetail from './pages/PropertyDetail';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
   return (
@@ -34,6 +36,7 @@ function App() {
             <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="property/:id" element={<PropertyDetail />} />
             <Route path="object/:id" element={<PropertyDetail />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

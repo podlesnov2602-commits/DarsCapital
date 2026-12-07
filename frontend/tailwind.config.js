@@ -31,12 +31,13 @@ module.exports = {
           foreground: '#6B7280'
         },
         accent: {
-          DEFAULT: '#6FA8FF',
+          DEFAULT: '#B08D57',
           foreground: '#FFFFFF'
         },
+        // Champagne accent (legacy key name kept for existing classes).
         accentblue: {
-          DEFAULT: '#6FA8FF',
-          hover: '#5B95EE'
+          DEFAULT: '#B08D57',
+          hover: '#94733F'
         },
         destructive: {
           DEFAULT: '#ef4444',
@@ -44,7 +45,7 @@ module.exports = {
         },
         border: '#E5E7EB',
         input: '#E5E7EB',
-        ring: '#6FA8FF',
+        ring: '#B08D57',
         chart: {
           '1': 'hsl(var(--chart-1))',
           '2': 'hsl(var(--chart-2))',

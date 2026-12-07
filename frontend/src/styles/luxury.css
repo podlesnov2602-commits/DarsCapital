@@ -1,0 +1,212 @@
+/* DARS CAPITAL premium layer: champagne accents, refined motion, consistent page shells.
+   Loaded after estate.css. Every animation here is disabled under prefers-reduced-motion. */
+:root{
+ --estate-ink:#0F2A44;--estate-ink-deep:#0A1E33;--estate-paper:#F7F5F0;--estate-line:#E7E2D8;
+ --estate-gold:#8A6A35;--lux-gold:#C9A96E;--lux-gold-soft:#D9BF8C;--lux-muted:#6B6558;
+ --lux-ease:cubic-bezier(.22,1,.36,1);
+}
+::selection{background:#C9A96E;color:#0F2A44}
+:focus-visible{outline:2px solid #B08D57;outline-offset:4px}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* ---------- Header ---------- */
+.estate-site-header{transition:background-color .5s var(--lux-ease),padding .5s var(--lux-ease),box-shadow .5s var(--lux-ease),backdrop-filter .5s}
+.estate-site-header.is-solid{background:rgba(15,42,68,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(201,169,110,.25),0 10px 30px rgba(10,30,51,.25)}
+.estate-site-header.is-over-hero{background:linear-gradient(180deg,rgba(8,18,36,.55),rgba(8,18,36,0));box-shadow:none}
+.estate-logo-accent{color:var(--lux-gold)}
+.estate-nav-link{position:relative;padding:6px 0;transition:color .3s}
+.estate-nav-link::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--lux-gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--lux-ease)}
+.estate-nav-link:hover{color:#fff}
+.estate-nav-link:hover::after,.estate-nav-link[aria-current="page"]::after{transform:scaleX(1);transform-origin:left}
+.estate-site-header nav a[aria-current="page"]{text-decoration:none}
+
+/* ---------- Page entrance & scroll reveal ---------- */
+.estate-page{animation:lux-page .7s var(--lux-ease) both}
+@keyframes lux-page{from{opacity:0}to{opacity:1}}
+.js-reveal [data-reveal]{opacity:0;transform:translate3d(0,34px,0);transition:opacity 1s var(--lux-ease),transform 1s var(--lux-ease);transition-delay:calc(var(--reveal-i,0) * 110ms)}
+.js-reveal [data-reveal].is-revealed{opacity:1;transform:none}
+/* Cards keep their own hover transform once revealed. */
+.js-reveal .estate-card[data-reveal].is-revealed{transition:opacity 1s var(--lux-ease),transform .6s var(--lux-ease),box-shadow .6s var(--lux-ease);transition-delay:calc(var(--reveal-i,0) * 110ms),0s,0s}
+
+/* ---------- Typography & eyebrows ---------- */
+.estate-eyebrow{color:var(--estate-gold);display:inline-flex;align-items:center;gap:14px}
+.estate-section-heading .estate-eyebrow::before,.estate-service .estate-eyebrow::before,.estate-about-copy .estate-eyebrow::before,.estate-contact .estate-eyebrow::before,.estate-hero .estate-eyebrow::before,.estate-shell-intro .estate-eyebrow::before{content:'';width:34px;height:1px;background:currentColor;opacity:.8}
+.estate-section h2,.estate-service h2,.estate-catalog h1{font-weight:400}
+.estate-section-heading>p,.estate-section-heading div>p:not(.estate-eyebrow){color:var(--lux-muted)}
+
+/* ---------- Hero ---------- */
+.estate-hero{overflow:hidden;isolation:isolate}
+.estate-hero>img{animation:lux-hero-zoom 2.8s var(--lux-ease) both;transform-origin:60% 50%}
+@keyframes lux-hero-zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.estate-hero-shade{background:linear-gradient(90deg,rgba(8,18,36,.82) 0%,rgba(8,18,36,.35) 55%,rgba(8,18,36,.1) 100%),linear-gradient(0deg,rgba(8,18,36,.75),transparent 50%)}
+.estate-hero .estate-eyebrow{color:var(--lux-gold-soft);font-size:11px!important;letter-spacing:.32em}
+.estate-hero h1{font-weight:400;letter-spacing:-.035em}
+.estate-hero h1 em{font-style:italic;color:var(--lux-gold-soft)}
+.estate-hero-line{display:inline-block;animation:lux-rise 1.2s var(--lux-ease) both;animation-delay:calc(.35s + var(--i,0) * .14s)}
+p.estate-hero-line,div.estate-hero-line{display:block}
+div.estate-hero-line.estate-actions{display:flex}
+.estate-hero-copy{max-width:520px;color:#E8E3D8}
+@keyframes lux-rise{from{opacity:0;transform:translate3d(0,40px,0)}to{opacity:1;transform:none}}
+.estate-scroll-cue{position:absolute;left:50%;bottom:34px;width:1px;height:64px;background:rgba(255,255,255,.25);overflow:hidden;transform:translateX(-50%);animation:lux-rise 1s var(--lux-ease) 1.3s both}
+.estate-scroll-cue span{position:absolute;inset:0;background:var(--lux-gold);animation:lux-cue 2.4s var(--lux-ease) infinite}
+@keyframes lux-cue{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+
+/* ---------- Buttons & links ---------- */
+.estate-button{position:relative;overflow:hidden;isolation:isolate;letter-spacing:.14em;text-transform:uppercase;font-size:11px;transition:color .5s var(--lux-ease),border-color .5s var(--lux-ease)}
+.estate-button::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--lux-gold);transform:scaleX(0);transform-origin:right;transition:transform .6s var(--lux-ease)}
+.estate-button:hover{background:var(--estate-ink);color:var(--estate-ink)}
+.estate-button:hover::before{transform:scaleX(1);transform-origin:left}
+.estate-button svg{transition:transform .5s var(--lux-ease)}
+.estate-button:hover svg{transform:translate(3px,-3px)}
+.estate-hero .estate-button{border-color:rgba(255,255,255,.7)}
+.estate-hero .estate-button::before{background:#fff}
+.estate-hero .estate-button:hover{background:transparent;color:var(--estate-ink);border-color:#fff}
+.estate-text-link{position:relative;border-bottom:0;transition:color .4s}
+.estate-text-link::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:left;transition:transform .6s var(--lux-ease),background .4s}
+.estate-text-link:hover{color:var(--estate-gold)}
+.estate-text-link:hover::after{background:var(--lux-gold);animation:lux-underline .8s var(--lux-ease)}
+.estate-text-link svg{transition:transform .5s var(--lux-ease)}
+.estate-text-link:hover svg{transform:translate(3px,-3px)}
+@keyframes lux-underline{0%{transform:scaleX(1);transform-origin:right}45%{transform:scaleX(0);transform-origin:right}46%{transform:scaleX(0);transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
+.estate-service .estate-text-link:hover{color:var(--lux-gold-soft)}
+
+/* ---------- Collections ---------- */
+.estate-collections{border-color:var(--estate-line);background:#fff}
+.estate-collections>a{position:relative;overflow:hidden;isolation:isolate;transition:color .6s var(--lux-ease)}
+.estate-collections>a::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--estate-ink);transform:scaleY(0);transform-origin:bottom;transition:transform .7s var(--lux-ease)}
+.estate-collections>a:hover{background:transparent;color:#fff}
+.estate-collections>a:hover::before{transform:scaleY(1)}
+.estate-collections>a h3{transition:color .6s var(--lux-ease)}
+.estate-collections>a:hover h3{color:#fff}
+.estate-collections>a:hover p{color:#CFC8B8}
+.estate-collections>a:hover .estate-collection-number{color:var(--lux-gold)}
+.estate-collection-number{font-family:'Playfair Display',serif;font-size:15px;color:var(--estate-gold);letter-spacing:.08em}
+.estate-collection-footer svg{transition:transform .6s var(--lux-ease)}
+.estate-collections>a:hover .estate-collection-footer svg{transform:translate(4px,-4px);color:var(--lux-gold)}
+.estate-collections>a+a{border-color:var(--estate-line)}
+
+/* ---------- Property cards ---------- */
+.estate-card{border-color:var(--estate-line);border-radius:2px;position:relative}
+.estate-card::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--lux-gold);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--lux-ease)}
+.estate-card:hover{transform:translateY(-6px);box-shadow:0 28px 60px -20px rgba(15,42,68,.28)}
+.estate-card:hover::after{transform:scaleX(1)}
+.estate-card-image img{transition:transform 1.4s var(--lux-ease)}
+.estate-card:hover .estate-card-image img{transform:scale(1.06)}
+.estate-card-image::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,30,51,.35),transparent 45%);opacity:0;transition:opacity .7s var(--lux-ease);pointer-events:none}
+.estate-card:hover .estate-card-image::after{opacity:1}
+.estate-card .estate-eyebrow{color:var(--estate-gold)}
+.estate-card-bottom{color:var(--estate-ink);letter-spacing:.12em;text-transform:uppercase;font-size:10px;border-color:var(--estate-line)}
+.estate-card-arrow{transition:transform .5s var(--lux-ease),color .5s}
+.estate-card:hover .estate-card-arrow{transform:translate(4px,-4px);color:var(--estate-gold)}
+.estate-status{letter-spacing:.14em;text-transform:uppercase;color:var(--estate-ink);z-index:1}
+.estate-photo-count{z-index:1;background:rgba(10,30,51,.75)}
+
+/* ---------- Process (dark band) ---------- */
+.estate-service{background:radial-gradient(120% 140% at 100% 0%,#173B61 0%,var(--estate-ink) 45%,var(--estate-ink-deep) 100%);position:relative}
+.estate-service::before{content:'';position:absolute;left:max(6%,calc((100% - 1268px)/2));right:max(6%,calc((100% - 1268px)/2));top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,169,110,.6),transparent)}
+.estate-service .estate-eyebrow{color:var(--lux-gold)}
+.estate-process{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;list-style:none;align-self:center}
+.estate-process li{display:flex;gap:20px;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.estate-process-number{font-family:'Playfair Display',serif;font-size:30px;line-height:1;color:var(--lux-gold);min-width:44px}
+.estate-process h3{font-size:21px;margin-bottom:10px;color:#F5F2EA}
+.estate-process p{font-size:13px;line-height:1.8;color:#C9CED6}
+
+/* ---------- About panel & contact band ---------- */
+.estate-about-panel{border-color:var(--estate-line);box-shadow:0 30px 70px -30px rgba(15,42,68,.25)}
+.estate-about-photo{overflow:hidden}
+.estate-about-photo img{transition:transform 1.6s var(--lux-ease)}
+.estate-about-panel:hover .estate-about-photo img{transform:scale(1.03)}
+.estate-about-photo figcaption{background:var(--estate-ink)}
+.estate-about-value>svg,.estate-service-steps svg{color:#B08D57}
+.estate-about-value{border-color:var(--estate-line)!important}
+.estate-contact{position:relative}
+.estate-contact h2{font-size:clamp(32px,4vw,56px)}
+.estate-contact .estate-eyebrow{justify-content:center}
+
+/* ---------- Catalog ---------- */
+.estate-catalog-count{border-color:var(--estate-line);color:var(--estate-ink)}
+.estate-filters{border-color:var(--estate-line)}
+.estate-filter-fields input,.estate-filter-fields select{border-color:var(--estate-line);transition:border-color .3s,box-shadow .3s}
+.estate-filter-fields input:focus,.estate-filter-fields select:focus{border-color:#B08D57;box-shadow:0 0 0 3px rgba(201,169,110,.18);outline:none}
+.estate-filter-chips button{border-color:var(--estate-line);transition:border-color .3s}
+.estate-filter-chips button:hover{border-color:#B08D57}
+.estate-page-heading h1{animation:lux-rise 1s var(--lux-ease) both}
+
+/* ---------- Property detail ---------- */
+.estate-viewing-card{border-top-color:#B08D57}
+.estate-description-conditions,.estate-features-panel{border-left-color:#B08D57}
+.estate-equipment-details summary:focus-visible{outline-color:#B08D57}
+.estate-main-photo img{transition:transform 1.4s var(--lux-ease)!important}
+.estate-main-photo:hover img{transform:scale(1.03)}
+.estate-thumbnails>div{transition:opacity .4s,border-color .4s}
+.estate-cta-button{display:flex;width:100%;align-items:center;justify-content:center;min-height:54px;padding:16px 20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center;transition:background .4s var(--lux-ease),box-shadow .4s,transform .4s var(--lux-ease)}
+.estate-cta-button:hover{transform:translateY(-2px)}
+.estate-cta-whatsapp{background:#1FA855;color:#fff;box-shadow:0 12px 26px -10px rgba(31,168,85,.6)}
+.estate-cta-whatsapp:hover{background:#178F47}
+.estate-cta-call{background:var(--estate-ink);color:#fff;box-shadow:0 12px 26px -12px rgba(15,42,68,.6)}
+.estate-cta-call:hover{background:#173B61}
+.estate-similar{background:var(--estate-paper)}
+
+/* ---------- Inner page shells (About, Contact, 404) ---------- */
+.estate-shell{background:var(--estate-paper);color:var(--estate-ink);padding-top:80px}
+.estate-shell-intro{max-width:1440px;margin:auto;padding:72px 6% 40px}
+.estate-shell-intro h1{font-size:clamp(36px,4.6vw,64px);line-height:1.12;letter-spacing:-.035em;font-weight:400;margin:18px 0 22px;max-width:900px}
+.estate-shell-intro>p:not(.estate-eyebrow){font-size:16px;line-height:1.85;color:var(--lux-muted);max-width:640px}
+.estate-stats{display:grid;grid-template-columns:repeat(4,1fr);width:min(88%,1268px);margin:0 auto;border:1px solid var(--estate-line);background:#fff}
+.estate-stats>div{padding:34px 28px;text-align:left}
+.estate-stats>div+div{border-left:1px solid var(--estate-line)}
+.estate-stats strong{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(38px,4vw,56px);line-height:1;color:var(--estate-ink);font-variant-numeric:lining-nums tabular-nums}
+.estate-stats span{display:block;margin-top:14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--estate-gold)}
+.estate-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}
+.estate-split-photo{position:relative;overflow:hidden;aspect-ratio:4/5;background:#E9E4DA}
+.estate-split-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--lux-ease)}
+.estate-split-photo:hover img{transform:scale(1.04)}
+.estate-split-photo::after{content:'';position:absolute;inset:18px;border:1px solid rgba(255,255,255,.55);pointer-events:none}
+.estate-split p:not(.estate-eyebrow){font-size:15px;line-height:1.9;color:var(--lux-muted);margin-top:18px}
+.estate-pillars{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:30px}
+.estate-pillars>div{display:flex;gap:14px;padding:20px 0;border-top:1px solid var(--estate-line)}
+.estate-pillars svg{flex-shrink:0;color:#B08D57;margin-top:3px}
+.estate-pillars h3{font-size:19px;margin-bottom:6px}
+.estate-pillars p{font-size:13px!important;margin-top:0!important;line-height:1.7!important}
+.estate-contact-grid{display:grid;grid-template-columns:1.1fr .9fr;background:#fff;border:1px solid var(--estate-line);box-shadow:0 30px 70px -30px rgba(15,42,68,.22)}
+.estate-contact-list{padding:clamp(28px,4vw,56px)}
+.estate-contact-list h2{font-size:clamp(26px,2.6vw,36px);font-weight:400;margin-bottom:10px}
+.estate-contact-item{display:flex;gap:18px;align-items:flex-start;padding:24px 0;border-bottom:1px solid var(--estate-line)}
+.estate-contact-item:first-of-type{margin-top:18px;border-top:1px solid var(--estate-line)}
+.estate-contact-item>svg{flex-shrink:0;color:#B08D57;margin-top:4px}
+.estate-contact-item small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--lux-muted);margin-bottom:6px}
+.estate-contact-item a{font-family:'Playfair Display',serif;font-size:clamp(20px,2vw,26px);color:var(--estate-ink);transition:color .3s;overflow-wrap:anywhere}
+.estate-contact-item a:hover{color:var(--estate-gold)}
+.estate-contact-action{background:radial-gradient(120% 120% at 100% 0%,#173B61,var(--estate-ink) 55%,var(--estate-ink-deep));color:#E8E3D8;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.estate-contact-action h2{color:#F5F2EA;font-size:clamp(26px,2.6vw,36px);font-weight:400}
+.estate-contact-action p{font-size:14px;line-height:1.85;color:#C9CED6;margin-bottom:10px}
+.estate-contact-action .estate-cta-call{background:var(--lux-gold);color:var(--estate-ink)}
+.estate-contact-action .estate-cta-call:hover{background:var(--lux-gold-soft)}
+.estate-notfound{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:140px 24px 80px;background:var(--estate-paper)}
+.estate-notfound h1{font-size:clamp(34px,4vw,52px);font-weight:400;margin:16px 0 14px}
+.estate-notfound p:not(.estate-eyebrow){color:var(--lux-muted);margin-bottom:30px}
+
+/* ---------- Footer ---------- */
+.estate-footer{background:linear-gradient(180deg,var(--estate-ink),var(--estate-ink-deep));position:relative}
+.estate-footer::before{content:'';position:absolute;top:0;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,169,110,.55),transparent)}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1100px){.estate-process{grid-template-columns:1fr}.estate-stats{grid-template-columns:repeat(2,1fr)}.estate-stats>div:nth-child(3){border-left:0}.estate-stats>div:nth-child(n+3){border-top:1px solid var(--estate-line)}}
+@media(max-width:900px){.estate-split,.estate-contact-grid{grid-template-columns:1fr}.estate-split-photo{aspect-ratio:4/3}}
+@media(max-width:640px){
+ .estate-scroll-cue{display:none}
+ .estate-shell-intro{padding:48px 20px 28px}
+ .estate-stats>div{padding:24px 18px}
+ .estate-pillars{grid-template-columns:1fr}
+ .estate-process li{padding:20px 0}
+ .estate-card:hover{transform:none}
+ .js-reveal [data-reveal]{transform:translate3d(0,22px,0)}
+}
+@media(hover:none){.estate-card:hover{transform:none;box-shadow:none}.estate-card:hover .estate-card-image img{transform:none}}
+
+@media(prefers-reduced-motion:reduce){
+ .estate-hero>img,.estate-hero-line,.estate-page,.estate-page-heading h1,.estate-scroll-cue,.estate-scroll-cue span{animation:none!important}
+ .js-reveal [data-reveal]{opacity:1!important;transform:none!important}
+ .estate-card:hover,.estate-card:hover .estate-card-image img,.estate-main-photo:hover img,.estate-split-photo:hover img{transform:none!important}
+}
+.estate-viewing-card h3{font-size:20px;margin-bottom:16px}

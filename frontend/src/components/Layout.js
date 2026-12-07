@@ -1,14 +1,29 @@
 import React, { useState, useEffect } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X, Instagram, Phone, Mail } from 'lucide-react';
+import useReveal from '../hooks/useReveal';
 
 const Layout = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  useReveal(location.pathname);
   useEffect(() => {
     setIsMenuOpen(false);
     window.scrollTo(0, 0);
   }, [location.pathname]);
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setIsScrolled(window.scrollY > 40));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame); };
+  }, []);
+  // Over the homepage hero the header starts transparent and turns solid on scroll.
+  const isOverHero = location.pathname === '/' && !isScrolled && !isMenuOpen;
 
   const navLinks = [
     { title: 'Главная', path: '/' },
@@ -23,14 +38,14 @@ const Layout = () => {
     <div className="flex flex-col min-h-screen">
       {/* Sticky Header */}
       <header
-        className="estate-site-header fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-md shadow-[0_8px_30px_rgba(15,31,58,0.28)] py-3 md:py-4 text-white transition-all duration-300"
+        className={`estate-site-header fixed top-0 left-0 right-0 z-50 text-white ${isOverHero ? 'is-over-hero py-5 md:py-7' : 'is-solid py-3 md:py-4'}`}
       >
         <div className="container mx-auto px-4 md:px-8 flex justify-between items-center gap-3 min-h-14 md:min-h-0">
           {/* Logo */}
           <Link to="/" className="flex flex-col items-start md:items-center group max-w-[75%] md:max-w-none">
             <div className="text-lg sm:text-2xl font-serif font-bold tracking-[0.08em] sm:tracking-widest flex items-center leading-none">
               <span className="text-white">DARS</span>
-              <span className="ml-2 text-[#6FA8FF]">CAPITAL</span>
+              <span className="ml-2 estate-logo-accent">CAPITAL</span>
             </div>
             <div className="hidden sm:block text-[10px] tracking-[0.2em] uppercase mt-1 opacity-80 text-white">
               Premium Real Estate
@@ -44,10 +59,8 @@ const Layout = () => {
                 key={link.path}
                 to={link.path}
                 aria-current={location.pathname === link.path ? 'page' : undefined}
-                className={`text-sm uppercase tracking-wider font-medium hover:text-accentblue transition-colors ${
-                  location.pathname === link.path
-                    ? 'text-accentblue'
-                    : 'text-white/90'
+                className={`estate-nav-link text-sm uppercase tracking-wider font-medium ${
+                  location.pathname === link.path ? 'text-white' : 'text-white/80'
                 }`}
               >
                 {link.title}
@@ -57,7 +70,7 @@ const Layout = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="lg:hidden p-2.5 shrink-0 rounded-md border border-white/40 text-white hover:bg-accentblue/20 transition-colors"
+            className="lg:hidden p-2.5 shrink-0 rounded-md border border-white/40 text-white hover:bg-white/10 transition-colors"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? 'Закрыть меню' : 'Открыть меню'}
             aria-expanded={isMenuOpen}
@@ -84,7 +97,7 @@ const Layout = () => {
                 to={link.path}
                 aria-current={location.pathname === link.path ? 'page' : undefined}
                 className={`py-4 text-center text-sm uppercase tracking-wider border-b border-white/10 ${
-                  location.pathname === link.path ? 'text-accentblue font-bold' : 'text-white'
+                  location.pathname === link.path ? 'estate-logo-accent font-semibold' : 'text-white'
                 }`}
               >
                 {link.title}
@@ -96,17 +109,19 @@ const Layout = () => {
 
       {/* Main Content */}
       <main className="flex-grow flex flex-col pt-0">
-        <Outlet />
+        <div key={location.pathname} className="estate-page flex-grow flex flex-col">
+          <Outlet />
+        </div>
       </main>
 
       {/* Footer */}
-      <footer className="bg-primary text-[#E5E7EB] pt-20 pb-10">
+      <footer className="estate-footer bg-primary text-[#E5E7EB] pt-20 pb-10">
         <div className="container mx-auto px-4 md:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
             <div className="flex flex-col items-start">
               <div className="text-3xl font-serif font-bold tracking-widest flex items-center mb-2">
                 <span>DARS</span>
-                <span className="ml-2 text-[#6FA8FF]">CAPITAL</span>
+                <span className="ml-2 estate-logo-accent">CAPITAL</span>
               </div>
               <p className="text-sm text-[#D1D5DB] mt-4 max-w-xs">
                 Эксклюзивные объекты для тех, кто выбирает уровень. Закрытый клуб элитной недвижимости Алматы.
@@ -114,11 +129,11 @@ const Layout = () => {
             </div>
 
             <div>
-              <h4 className="font-serif text-xl mb-6 text-accentblue">Навигация</h4>
+              <p className="font-serif text-xl mb-6 estate-logo-accent">Навигация</p>
               <ul className="space-y-3">
                 {navLinks.map(link => (
                   <li key={link.path}>
-                    <Link to={link.path} className="text-[#E5E7EB]/80 hover:text-accentblue transition-colors">
+                    <Link to={link.path} className="text-[#E5E7EB]/80 hover:text-[#D9BF8C] transition-colors">
                       {link.title}
                     </Link>
                   </li>
@@ -127,21 +142,21 @@ const Layout = () => {
             </div>
 
             <div>
-              <h4 className="font-serif text-xl mb-6 text-accentblue">Контакты</h4>
+              <p className="font-serif text-xl mb-6 estate-logo-accent">Контакты</p>
               <ul className="space-y-4 text-[#D1D5DB]">
                 <li className="flex items-center gap-3">
-                  <Phone size={18} className="text-accentblue" />
-                  <a href="tel:+77077157249" className="hover:text-accentblue transition-colors">+7 707 715 72 49</a>
+                  <Phone size={18} className="estate-logo-accent" />
+                  <a href="tel:+77077157249" className="hover:text-[#D9BF8C] transition-colors">+7 707 715 72 49</a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Mail size={18} className="text-accentblue" />
-                  <a href="mailto:darscapital@gmail.com" className="hover:text-accentblue transition-colors">darscapital@gmail.com</a>
+                  <Mail size={18} className="estate-logo-accent" />
+                  <a href="mailto:darscapital@gmail.com" className="hover:text-[#D9BF8C] transition-colors">darscapital@gmail.com</a>
                 </li>
                 <li className="flex gap-4 mt-6">
-                  <a href="https://www.instagram.com/d.darsil" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accentblue hover:text-white transition-all">
+                  <a href="https://www.instagram.com/d.darsil" target="_blank" rel="noopener noreferrer" aria-label="Instagram DARS CAPITAL" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#C9A96E] hover:text-[#0F2A44] transition-all">
                     <Instagram size={20} />
                   </a>
-                  <a href="https://wa.me/77077157249" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accentblue hover:text-white transition-all">
+                  <a href="https://wa.me/77077157249" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp DARS CAPITAL" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#C9A96E] hover:text-[#0F2A44] transition-all">
                     <Phone size={20} />
                   </a>
                 </li>
@@ -153,7 +168,7 @@ const Layout = () => {
             <p>&copy; {new Date().getFullYear()} DARS CAPITAL. Все права защищены.</p>
             <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
               <p>Premium Real Estate Agency</p>
-              <Link to="/privacy-policy" className="underline hover:text-accentblue transition-colors">
+              <Link to="/privacy-policy" className="underline hover:text-[#D9BF8C] transition-colors">
                 Политика конфиденциальности
               </Link>
             </div>

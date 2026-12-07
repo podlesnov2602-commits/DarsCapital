@@ -16,13 +16,13 @@
     --secondary-foreground: 209 64% 17%;
     --muted: 216 43% 98%;
     --muted-foreground: 220 9% 46%;
-    --accent: 221 100% 59%;
+    --accent: 36 35% 52%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     --border: 220 14% 91%;
     --input: 220 14% 91%;
-    --ring: 221 100% 59%;
+    --ring: 36 35% 52%;
     --radius: 0.5rem;
   }
 }
@@ -58,18 +58,7 @@
 
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: #f1f5f9; }
-::-webkit-scrollbar-thumb { background: #6FA8FF; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #5B95EE; }
+::-webkit-scrollbar-thumb { background: #B08D57; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94733F; }
 
 html { scroll-behavior: smooth; }
-
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 800ms ease, transform 800ms ease;
-}
-
-.reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
