@@ -23,6 +23,8 @@ export function specifications(p) {
   ['Формат сделки',isRental(p)?'Аренда':'Продажа'],
   ['Жилой комплекс',a.complex],
   [isLand(p)?'Площадь участка':'Общая площадь',formatArea(p)],
+  ['Площадь участка',!isLand(p)?unit(p.plot_size,'сот.'):null],
+  ['Назначение участка',a.land_use],
   ['Количество комнат',!isLand(p)&&p.type!=='commerce'&&knownNumber(p.rooms)?p.rooms:null],
   ['Этаж',a.floor || floor[0]], ['Этажность здания',a.building_floors || floor[1]],
   ['Количество этажей',a.levels || (knownNumber(p.floors)?p.floors:null)],
@@ -35,8 +37,7 @@ export function specifications(p) {
 export function additionalSpecifications(p) {
  const a=p.catalog_attributes || {};
  return rows([
-  ['Площадь участка',!isLand(p)?unit(p.plot_size,'сот.'):null],
-  ['Назначение участка',a.land_use], ['ПДП',a.planning], ['Делимость участка',a.division],
+  ['ПДП',a.planning], ['Делимость участка',a.division],
   ['Рельеф',a.terrain], ['Подъезд',a.access], ['Геология',a.geology],
   ['Состав площади',a.area_note], ['Жилая площадь',unit(p.living_area,'м²')],
   ['Площадь кухни',a.kitchen || unit(p.kitchen_area,'м²')],
