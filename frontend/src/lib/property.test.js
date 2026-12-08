@@ -1,4 +1,4 @@
-import { briefFacts, specifications, additionalSpecifications, formatPrice, isRental, inCategory, areaInSquareMetres } from './property';
+import { briefFacts, specifications, additionalSpecifications, formatPrice, isRental, inCategory, areaInSquareMetres, knownNumber, isLand } from './property';
 import properties from '../data/properties.json';
 test('every record has unique reviewed content and clean display values',()=>{
  expect(properties.length).toBeGreaterThan(0);
@@ -21,10 +21,18 @@ test('land uses a single area and does not confuse land purpose with size',()=>{
  const p=properties.find(p=>p.id==='68');
  expect(briefFacts(p)).toEqual(['23 сот.']);
  expect([...specifications(p),...additionalSpecifications(p)].filter(([k])=>k==='Площадь участка')).toHaveLength(1);
- expect(additionalSpecifications(p)).toContainEqual(['Назначение участка','ИЖС']);
+ expect(specifications(p)).toContainEqual(['Назначение участка','ИЖС']);
  expect(inCategory(p,'commerce')).toBe(true);expect(inCategory(p,'villa')).toBe(false);
  expect(areaInSquareMetres(p)).toBe(2300);
  expect(areaInSquareMetres(properties.find(p=>p.id==='97'))).toBe(200000);
+});
+test('plot size and land purpose always sit in the main passport',()=>{
+ for(const p of properties){
+  const main=specifications(p).map(([k])=>k), extra=additionalSpecifications(p).map(([k])=>k);
+  for(const label of ['Площадь участка','Назначение участка'])expect(extra).not.toContain(label);
+  if(knownNumber(p.plot_size)||isLand(p))expect(main).toContain('Площадь участка');
+  if((p.catalog_attributes||{}).land_use)expect(main).toContain('Назначение участка');
+ }
 });
 test('rent is explicit after removing prices from legacy feature text',()=>{
  for(const id of ['63','96'])expect(isRental(properties.find(p=>p.id===id))).toBe(true);
@@ -34,7 +42,8 @@ test('rent is explicit after removing prices from legacy feature text',()=>{
  expect(p.price).toBe(p.rental_options[0].monthly);
 });
 test('construction and material caveats remain in the passport',()=>{
- expect(additionalSpecifications(properties.find(p=>p.id==='91'))).toContainEqual(['Назначение участка','ЛПХ']);
+ expect(specifications(properties.find(p=>p.id==='91'))).toContainEqual(['Назначение участка','ЛПХ']);
+ expect(specifications(properties.find(p=>p.id==='91'))).toContainEqual(['Площадь участка','6,6 сот.']);
  expect(specifications(properties.find(p=>p.id==='105'))).toContainEqual(['Материал здания','Металлокаркас и газоблок']);
  expect(additionalSpecifications(properties.find(p=>p.id==='113'))).toContainEqual(['Канализация','Септик']);
  expect(specifications(properties.find(p=>p.id==='72'))).toContainEqual(['Этаж','7']);

@@ -10,8 +10,12 @@ test('passport renders confirmed facts without price or missing-value placeholde
  expect(container.textContent).toContain('124,1 м²');
  expect(container.textContent).not.toMatch(/₸|Уточняется|null|undefined/);
 });
-test('additional passport retains important land and utilities conditions',()=>{
- const {container}=render(<PropertySpecifications property={properties.find(p=>p.id==='91')} additional/>);
- expect(container.textContent).toContain('ЛПХ');
- expect(container.textContent).toContain('Септик');
+test('main passport shows plot size and land purpose, additional keeps utilities',()=>{
+ const p=properties.find(p=>p.id==='91');
+ const main=render(<PropertySpecifications property={p}/>).container.textContent;
+ expect(main).toContain('ЛПХ');
+ expect(main).toContain('6,6 сот.');
+ const extra=render(<PropertySpecifications property={p} additional/>).container.textContent;
+ expect(extra).not.toContain('ЛПХ');
+ expect(extra).toContain('Септик');
 });
