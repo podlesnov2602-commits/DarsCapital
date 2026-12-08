@@ -1068,7 +1068,7 @@
   {
     "id": "114",
     "title": "Семейный особняк с садом в Юбилейном",
-    "hidden": false,
+    "hidden": true,
     "words": 209,
     "result": "manual-review",
     "issues": [
