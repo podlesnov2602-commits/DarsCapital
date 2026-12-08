@@ -162,7 +162,7 @@ const PropertyDetail = () => {
         </div>
       )}
 
-          <header className="estate-property-heading">              <div className="mb-6 flex items-center gap-2 text-[#8A6A35] text-sm uppercase tracking-widest font-semibold">
+          <header className="estate-property-heading">              <div className="mb-6 flex items-center gap-2 text-[#175CD3] text-sm uppercase tracking-widest font-semibold">
                 <span>{property.type_label || currentPropertyType.label}</span>
               </div>
 

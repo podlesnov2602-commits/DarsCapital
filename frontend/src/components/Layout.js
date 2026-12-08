@@ -133,7 +133,7 @@ const Layout = () => {
               <ul className="space-y-3">
                 {navLinks.map(link => (
                   <li key={link.path}>
-                    <Link to={link.path} className="text-[#E5E7EB]/80 hover:text-[#D9BF8C] transition-colors">
+                    <Link to={link.path} className="text-[#E5E7EB]/80 hover:text-[#9CC3FF] transition-colors">
                       {link.title}
                     </Link>
                   </li>
@@ -146,17 +146,17 @@ const Layout = () => {
               <ul className="space-y-4 text-[#D1D5DB]">
                 <li className="flex items-center gap-3">
                   <Phone size={18} className="estate-logo-accent" />
-                  <a href="tel:+77077157249" className="hover:text-[#D9BF8C] transition-colors">+7 707 715 72 49</a>
+                  <a href="tel:+77077157249" className="hover:text-[#9CC3FF] transition-colors">+7 707 715 72 49</a>
                 </li>
                 <li className="flex items-center gap-3">
                   <Mail size={18} className="estate-logo-accent" />
-                  <a href="mailto:darscapital@gmail.com" className="hover:text-[#D9BF8C] transition-colors">darscapital@gmail.com</a>
+                  <a href="mailto:darscapital@gmail.com" className="hover:text-[#9CC3FF] transition-colors">darscapital@gmail.com</a>
                 </li>
                 <li className="flex gap-4 mt-6">
-                  <a href="https://www.instagram.com/d.darsil" target="_blank" rel="noopener noreferrer" aria-label="Instagram DARS CAPITAL" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#C9A96E] hover:text-[#0F2A44] transition-all">
+                  <a href="https://www.instagram.com/d.darsil" target="_blank" rel="noopener noreferrer" aria-label="Instagram DARS CAPITAL" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#6FA8FF] hover:text-[#0F2A44] transition-all">
                     <Instagram size={20} />
                   </a>
-                  <a href="https://wa.me/77077157249" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp DARS CAPITAL" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#C9A96E] hover:text-[#0F2A44] transition-all">
+                  <a href="https://wa.me/77077157249" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp DARS CAPITAL" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#6FA8FF] hover:text-[#0F2A44] transition-all">
                     <Phone size={20} />
                   </a>
                 </li>
@@ -168,7 +168,7 @@ const Layout = () => {
             <p>&copy; {new Date().getFullYear()} DARS CAPITAL. Все права защищены.</p>
             <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
               <p>Premium Real Estate Agency</p>
-              <Link to="/privacy-policy" className="underline hover:text-[#D9BF8C] transition-colors">
+              <Link to="/privacy-policy" className="underline hover:text-[#9CC3FF] transition-colors">
                 Политика конфиденциальности
               </Link>
             </div>

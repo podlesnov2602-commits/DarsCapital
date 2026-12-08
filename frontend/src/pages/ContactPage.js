@@ -10,7 +10,7 @@ export function ContactBlock({ headingLevel: H = 'h2' }) {
    <div className="estate-contact-item"><Instagram size={20} aria-hidden="true" /><div><small>Instagram</small><a href="https://www.instagram.com/d.darsil" target="_blank" rel="noopener noreferrer">@d.darsil</a></div></div>
   </div>
   <div className="estate-contact-action">
-   <p className="estate-eyebrow" style={{ color: 'var(--lux-gold)' }}>ПЕРСОНАЛЬНАЯ КОНСУЛЬТАЦИЯ</p>
+   <p className="estate-eyebrow" style={{ color: 'var(--lux-accent)' }}>ПЕРСОНАЛЬНАЯ КОНСУЛЬТАЦИЯ</p>
    <H>Обсудим ваш запрос</H>
    <p>Свяжитесь с нами удобным способом: по телефону, в WhatsApp или через Instagram. Консультант ответит и предложит подходящие варианты.</p>
    <a href="tel:+77077157249" className="estate-cta-button estate-cta-call">Позвонить</a>
