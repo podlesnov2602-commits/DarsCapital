@@ -828,7 +828,7 @@
   {
     "id": "95",
     "title": "Одноэтажный дом с садом в Горном Гиганте",
-    "hidden": false,
+    "hidden": true,
     "words": 191,
     "result": "reviewed",
     "issues": [],
