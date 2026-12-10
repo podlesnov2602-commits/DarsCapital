@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X, Instagram, Phone, Mail } from 'lucide-react';
 import useReveal from '../hooks/useReveal';
@@ -8,9 +8,15 @@ const Layout = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   useReveal(location.pathname);
+  // The router handles scrolling itself: the browser must not put a page back at its old position.
   useEffect(() => {
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+  }, []);
+  // Every new page opens at its top. `instant` overrides `scroll-behavior: smooth` on <html>,
+  // whose animation was cut short when the new page mounted and left it near the bottom.
+  useLayoutEffect(() => {
     setIsMenuOpen(false);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [location.pathname]);
   useEffect(() => {
     let frame = 0;

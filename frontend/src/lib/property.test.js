@@ -48,3 +48,11 @@ test('construction and material caveats remain in the passport',()=>{
  expect(additionalSpecifications(properties.find(p=>p.id==='113'))).toContainEqual(['Канализация','Септик']);
  expect(specifications(properties.find(p=>p.id==='72'))).toContainEqual(['Этаж','7']);
 });
+
+test('locations stop at street level and never show a house number',()=>{
+ for(const p of properties){
+  for(const part of (p.location||'').split(','))expect(part).not.toMatch(/^\s*\d+(?:\/\d+)?[а-яёa-z]?\s*$/i);
+  expect(p.location||'').not.toMatch(/(?:ул\.|улиц|проспект|пр\.|Пушкина)[^,]*\s\d/);
+ }
+ expect(properties.find(p=>p.id==='117').title).toBe('Особняк с тремя террасами');
+});
