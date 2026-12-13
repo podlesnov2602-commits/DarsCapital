@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const initialView = { scale: 1, x: 0, y: 0 };
 const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
@@ -16,10 +16,24 @@ function sample(touches) {
 
 export default function ZoomablePhoto({ src, alt, onPrevious, onNext }) {
   const image = useRef(null);
+  const viewport = useRef(null);
   const previous = useRef(null);
   const swipeOrigin = useRef(null);
   const view = useRef(initialView);
   const [position, setPosition] = useState(initialView);
+
+  useEffect(() => {
+    const reset = () => {
+      view.current = initialView;
+      previous.current = null;
+      swipeOrigin.current = null;
+      setPosition(initialView);
+    };
+    reset();
+    const observer = new ResizeObserver(reset);
+    observer.observe(viewport.current);
+    return () => observer.disconnect();
+  }, [src]);
 
   function start(event) {
     const point = sample(event.touches);
@@ -68,7 +82,7 @@ export default function ZoomablePhoto({ src, alt, onPrevious, onNext }) {
   }
 
   return (
-    <div className="w-full h-full overflow-hidden touch-none select-none"
+    <div ref={viewport} className="estate-zoomable-photo w-full h-full overflow-hidden touch-none select-none"
       onTouchStart={start} onTouchMove={move} onTouchEnd={end}
       onTouchCancel={() => { previous.current = null; swipeOrigin.current = null; }}>
       <img ref={image} src={src} alt={alt} draggable={false}

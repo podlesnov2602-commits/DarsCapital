@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useParams, Link } from 'react-router-dom';
 import { MapPin, ArrowUpRight, Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import ZoomablePhoto from '../components/ZoomablePhoto';
@@ -9,7 +10,7 @@ import PropertyCard from '../components/PropertyCard';
 import PropertyDescription from '../components/PropertyDescription';
 import PropertySpecifications from '../components/PropertySpecifications';
 import PropertyMetadata from '../components/PropertyMetadata';
-import { formatPrice, isRental, number, statusLabel, isLand, inCategory } from '../lib/property';
+import { formatPrice, isRental, number, statusLabel, isLand, similarProperties as selectSimilarProperties } from '../lib/property';
 
 const PropertyDetail = () => {
   const { id } = useParams();
@@ -62,9 +63,7 @@ const PropertyDetail = () => {
 
   const currentPropertyType = propertyTypeConfig[isLand(property) ? 'commerce' : property.type] || { label: 'Объект', path: '/apartments' };
 
-  const similarProperties = propertiesData
-    .filter(p => inCategory(p, isLand(property) ? 'commerce' : property.type) && !p.hiddenFromCatalog && p.status === 'available' && String(p.id) !== String(property.id))
-    .slice(0, 3);
+  const similarProperties = selectSimilarProperties(propertiesData, property);
 
   const goToPreviousImage = () => {
     setActiveImage((prev) => (prev === 0 ? property.images.length - 1 : prev - 1));
@@ -119,12 +118,12 @@ const PropertyDetail = () => {
         </div>
       </section>
 
-      {isFullscreenGalleryOpen && (
-        <div className="fixed inset-0 z-[100] bg-black">
+      {isFullscreenGalleryOpen && createPortal(
+        <div className="estate-lightbox" role="dialog" aria-modal="true" aria-label="Фотогалерея">
           <button
             type="button"
             onClick={() => setIsFullscreenGalleryOpen(false)}
-            className="absolute right-4 top-4 z-20 text-white bg-black/40 p-2 rounded-full"
+            className="estate-lightbox-close estate-lightbox-control"
             aria-label="Закрыть фото"
           >
             <X size={22} />
@@ -133,7 +132,7 @@ const PropertyDetail = () => {
           <button
             type="button"
             onClick={goToPreviousImage}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 text-white bg-black/40 p-2 rounded-full"
+            className="estate-lightbox-previous estate-lightbox-control"
             aria-label="Предыдущее фото"
           >
             <ChevronLeft size={24} />
@@ -142,7 +141,7 @@ const PropertyDetail = () => {
           <button
             type="button"
             onClick={goToNextImage}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 text-white bg-black/40 p-2 rounded-full"
+            className="estate-lightbox-next estate-lightbox-control"
             aria-label="Следующее фото"
           >
             <ChevronRight size={24} />
@@ -156,10 +155,10 @@ const PropertyDetail = () => {
             onNext={goToNextImage}
           />
 
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-sm bg-black/40 px-3 py-1 rounded-full">
+          <div className="estate-lightbox-counter">
             {activeImage + 1} / {property.images.length}
           </div>
-        </div>
+        </div>, document.body
       )}
 
           <header className="estate-property-heading">              <div className="mb-6 flex items-center gap-2 text-[#175CD3] text-sm uppercase tracking-widest font-semibold">
@@ -179,19 +178,21 @@ const PropertyDetail = () => {
       {/* Main Content Area */}
       <section className="py-16">
         <div className="container mx-auto px-4 md:px-8">
+          <div className="estate-specification-group">
+            <PropertySpecifications property={property}/>
+            <PropertySpecifications property={property} additional/>
+          </div>
           <div className="estate-detail-grid grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
 
             {/* Left Column - Details */}
             <div className="estate-detail-copy lg:col-span-2">
-              <PropertySpecifications property={property}/>
               {property.rental_options?.length > 0 && <section className="estate-rental-options"><h2>Доступные площади</h2><ul>{property.rental_options.map(option=><li key={option.label}><strong>{option.label} · {number(option.area)} м²</strong><span>{formatPrice(option.monthly,true)}</span><small>{number(option.rate)} ₸/м² в месяц</small></li>)}</ul></section>}
               <PropertyDescription property={property}/>
-              <PropertySpecifications property={property} additional/>
 
               {/* Features */}
               {property.features && property.features.length > 0 && (
                 <details className="estate-features-panel estate-equipment-details mb-12 bg-muted p-8">
-                  <summary>Оснащение и дополнительные сведения</summary>
+                  <summary>Оснащение</summary>
                   <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {property.features.map((feature, idx) => (
                       <li key={idx} className="flex items-start gap-3">
@@ -204,7 +205,7 @@ const PropertyDetail = () => {
               )}
 
               {(property.location || property.map_url) && <div className="mb-12">
-                <h3 className="text-2xl font-serif text-primary mb-6">Расположение на карте</h3>
+                <h3 className="text-2xl font-serif text-primary mb-6">На карте</h3>
                 <GoogleMapEmbed
                   title={property.title}
                   location={property.location}
@@ -221,14 +222,14 @@ const PropertyDetail = () => {
                 <div className="text-sm text-muted-foreground uppercase tracking-wider mb-2">DARS CAPITAL</div>
                 <h2 className="estate-consultant-title">Индивидуальный просмотр</h2>
 
-                <p className="estate-viewing-note">Свяжитесь с консультантом, чтобы уточнить детали и выбрать удобное время просмотра.</p><div className="space-y-4 mb-8">
+                <p className="estate-viewing-note">Уточните детали и выберите время просмотра.</p><div className="space-y-4 mb-8">
                   <a href={`https://wa.me/77077157249?text=${encodeURIComponent(`Здравствуйте! Хочу записаться на просмотр объекта № ${property.id}: ${property.title}`)}`} target="_blank" rel="noopener noreferrer" className="estate-cta-button estate-cta-whatsapp">
                     Записаться на просмотр
                   </a>
                 </div>
 
                 <div className="border-t border-border pt-8">
-                  <h3 className="text-xl font-serif text-primary mb-6">Связаться с консультантом</h3>
+                  
                   <a href="tel:+77077157249" className="estate-cta-button estate-cta-call">
                     Позвонить
                   </a>

@@ -46,7 +46,7 @@ const Layout = () => {
       <header
         className={`estate-site-header fixed top-0 left-0 right-0 z-50 text-white ${isOverHero ? 'is-over-hero py-5 md:py-7' : 'is-solid py-3 md:py-4'}`}
       >
-        <div className="container mx-auto px-4 md:px-8 flex justify-between items-center gap-3 min-h-14 md:min-h-0">
+        <div className="estate-header-inner container mx-auto px-4 md:px-8 flex justify-between items-center gap-3 min-h-14 md:min-h-0">
           {/* Logo */}
           <Link to="/" className="flex flex-col items-start md:items-center group max-w-[75%] md:max-w-none">
             <div className="text-lg sm:text-2xl font-serif font-bold tracking-[0.08em] sm:tracking-widest flex items-center leading-none">
@@ -92,7 +92,7 @@ const Layout = () => {
         {/* Mobile Navigation Dropdown */}
         <div
           hidden={!isMenuOpen}
-          className={`absolute top-full left-0 right-0 bg-primary shadow-lg transition-all duration-300 overflow-hidden lg:hidden ${
+          className={`estate-mobile-menu absolute top-full left-0 right-0 bg-primary shadow-lg transition-all duration-300 overflow-hidden lg:hidden ${
             isMenuOpen ? 'max-h-[calc(100vh-72px)] border-t border-white/10 overflow-y-auto' : 'max-h-0'
           }`}
         >
