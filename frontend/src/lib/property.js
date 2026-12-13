@@ -14,17 +14,25 @@ const rows = values => values.filter(([,v])=>visible(v)).map(([k,v])=>[k,display
 const material = value => value ? String(value).replace(/^Монолитный$/i,'Монолит').replace(/^Кирпичный$/i,'Кирпич') : null;
 const condition = value => value ? String(value).replace(/^(Свежий ремонт|Аккуратный ремонт|Не новый, но аккуратный ремонт)$/i,'С ремонтом').replace(/^(Новый )?Дизайнерский ремонт/i,'С ремонтом') : null;
 
+// Standard connected services add little to the passport. Keep exceptions and distances.
+const conciseUtility = value => {
+ if (typeof value !== 'string') return value;
+ const detail = value.replace(/^Центральн(?:ое|ая|ые)(?:,\s*|$)/i, '').trim();
+ return detail ? detail.charAt(0).toUpperCase() + detail.slice(1) : null;
+};
+export const formatPlot = p => [
+ isLand(p) ? formatArea(p) : unit(p.plot_size, 'сот.'),
+ p.catalog_attributes?.land_use,
+].filter(visible).map(display).join(' · ');
+
 // The schema supplements legacy facts without mutating them or inferring missing values.
 export function specifications(p) {
  const a=p.catalog_attributes || {};
  const floor=String(p.floor || '').split('/');
  return rows([
-  ['Тип недвижимости',typeLabel(p)], ['Расположение',p.location],
-  ['Формат сделки',isRental(p)?'Аренда':'Продажа'],
   ['Жилой комплекс',a.complex],
-  [isLand(p)?'Площадь участка':'Общая площадь',formatArea(p)],
-  ['Площадь участка',!isLand(p)?unit(p.plot_size,'сот.'):null],
-  ['Назначение участка',a.land_use],
+  ['Общая площадь',!isLand(p)?formatArea(p):null],
+  ['Участок',formatPlot(p)],
   ['Количество комнат',!isLand(p)&&p.type!=='commerce'&&knownNumber(p.rooms)?p.rooms:null],
   ['Этаж',a.floor || floor[0]], ['Этажность здания',a.building_floors || floor[1]],
   ['Количество этажей',a.levels || (knownNumber(p.floors)?p.floors:null)],
@@ -47,9 +55,9 @@ export function additionalSpecifications(p) {
   ['Террасы и балконы',a.terrace], ['Высота атриума',a.atrium], ['Кладовая',a.storage],
   ['Парковка',a.parking || p.parking], ['Назначение помещения',a.purpose], ['Отдельный вход',a.entrance],
   ['Лифт',a.lift], ['Арендопригодная площадь',a.lease_area], ['Договор аренды',a.lease],
-  ['Отопление',a.heating], ['Газоснабжение',a.gas], ['Водоснабжение',a.water],
-  ['Канализация',a.sewer], ['Электроснабжение',a.power], ['Интернет',a.internet],
-  ['Коммуникации',a.utilities], ['Вентиляция',a.ventilation], ['Безопасность',a.security],
+  ['Отопление',conciseUtility(a.heating)], ['Газоснабжение',a.gas], ['Водоснабжение',conciseUtility(a.water)],
+  ['Канализация',conciseUtility(a.sewer)], ['Электроснабжение',a.power], ['Интернет',a.internet],
+  ['Коммуникации',conciseUtility(a.utilities)], ['Вентиляция',a.ventilation], ['Безопасность',a.security],
   ['Мокрые точки',a.water_points], ['Инженерные стояки',a.risers],
   ['Дополнительные строения',a.guest_house], ['SPA-комплекс',a.spa], ['Сервисные помещения',a.staff],
   ['Количество кухонь',a.kitchens], ['Собственная территория',a.private_land],
@@ -64,3 +72,16 @@ export function briefFacts(p) {
  return [formatArea(p), !isLand(p) && knownNumber(p.rooms) ? number(p.rooms)+' комн.' : null, !isLand(p) && knownNumber(p.plot_size) ? number(p.plot_size)+' сот.' : null].filter(Boolean);
 }
 export const inCategory = (p, category) => isLand(p) ? category === 'commerce' : p.type === category;
+
+/** Nearest prices first, within the same property kind and sale/rental market. */
+export function similarProperties(properties, current, limit = 3) {
+ if (!knownNumber(current.price)) return [];
+ return properties.filter(p =>
+  String(p.id) !== String(current.id) && !p.hiddenFromCatalog &&
+  p.status === 'available' && knownNumber(p.price) &&
+  typeLabel(p) === typeLabel(current) && isRental(p) === isRental(current)
+ ).sort((a, b) =>
+  Math.abs(a.price - current.price) - Math.abs(b.price - current.price) ||
+  a.price - b.price || String(a.id).localeCompare(String(b.id), 'en', { numeric: true })
+ ).slice(0, Math.max(0, limit));
+}
