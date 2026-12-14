@@ -7036,7 +7036,7 @@
     "type_label": "Квартира",
     "location": "Медеуский район, ул. Омарова, ЖК «Европолис»",
     "map_url": "https://yandex.ru/map-widget/v1/?um=constructor%3A40589064568fff4092a362a4cc4b5475621cacea2e09cd4e167b051a19b70f12&source=constructor",
-    "price": 0,
+    "price": 105000000,
     "area": 118,
     "area_unit": "м²",
     "rooms": 3,
@@ -7110,7 +7110,6 @@
     "catalog_attributes": {
       "complex": "ЖК «Европолис»",
       "layout": "Гостиная, объединённая с кухней-столовой",
-      "terrace": "Балкон",
       "furnishing": "Полная"
     },
     "seo_description": "Трёхкомнатная квартира 118 м² в ЖК «Европолис» на Омарова: дизайнерский интерьер, панорамные виды на горы и Кок-Тобе, техника Smeg, два санузла. DARS CAPITAL.",
