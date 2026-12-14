@@ -56,6 +56,10 @@ test('locations stop at street level and never show a house number',()=>{
  expect(properties.find(p=>p.id==='117').title).toBe('Особняк с тремя террасами');
 });
 
+test('listing addresses omit the city name',()=>{
+ for(const p of properties)expect(p.location||'').not.toMatch(/(?:^|,)\s*Алматы\s*(?:,|$)/);
+});
+
 test('combined plot handles missing size or purpose without placeholders', () => {
  expect(formatPlot({plot_size: 7.5, catalog_attributes: {land_use: 'ИЖС'}})).toBe('7,5 сот. · ИЖС');
  expect(formatPlot({plot_size: 10})).toBe('10 сот.');
