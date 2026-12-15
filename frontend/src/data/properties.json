@@ -7114,5 +7114,118 @@
     },
     "seo_description": "Трёхкомнатная квартира 118 м² в ЖК «Европолис» на Омарова: дизайнерский интерьер, панорамные виды на горы и Кок-Тобе, техника Smeg, два санузла. DARS CAPITAL.",
     "description_disclosures": []
+  },
+  {
+    "id": "122",
+    "title": "Особняк с прудом и открытым бассейном в Юбилейном",
+    "type": "villa",
+    "type_label": "Дом",
+    "location": "Медеуский район, мкр. Юбилейный",
+    "map_url": "https://yandex.ru/map-widget/v1/?um=constructor%3A222d5ddb38e616b8286e362aebc2b4d112ad44b4626a57a5c3417058db2d0034&source=constructor",
+    "price": 1100000000,
+    "area": 950,
+    "area_unit": "м²",
+    "plot_size": 18,
+    "rooms": 8,
+    "bedrooms": 6,
+    "bathrooms": 6,
+    "floors": 3,
+    "kitchen_area": 30,
+    "building_type": "Кирпич",
+    "condition": "Свежий ремонт",
+    "parking": "На 3 автомобиля",
+    "short_description": "У пруда в тени сосен расположилась крытая терраса с летней кухней и длинным обеденным столом. Здесь, в саду особняка в Юбилейном, можно принимать гостей с видом на воду.",
+    "description_sections": [
+      {
+        "title": "Об объекте",
+        "paragraphs": [
+          "У пруда в тени сосен расположилась крытая терраса с летней кухней и длинным обеденным столом. Здесь, в саду особняка в Юбилейном, можно принимать гостей с видом на воду."
+        ]
+      },
+      {
+        "title": "Архитектура и интерьер",
+        "paragraphs": [
+          "Эркеры, высокие арочные окна и парадная лестница с балюстрадой придают кирпичному особняку классический облик. В светлых комнатах тон задают лепнина и хрустальные люстры. В баре под кирпичными сводами тёмное дерево сочетается с бархатными шторами винного цвета.",
+          "Из кухни-столовой на первом этаже можно выйти на террасу. Здесь же расположены комната отдыха, гостевая спальня и кабинет. В цоколе оборудовали домашний кинотеатр, вторую кухню, кладовую и постирочную."
+        ]
+      },
+      {
+        "title": "Два этажа для семьи",
+        "paragraphs": [
+          "На втором этаже четыре спальни, у каждой своя гардеробная и санузел. Весь третий этаж занимают апартаменты хозяев с отдельной гостиной, спальней, просторной гардеробной, ванной комнатой и балконом.",
+          "В доме недавно завершили ремонт. Все комнаты меблированы, можно сразу переехать."
+        ]
+      },
+      {
+        "title": "Сад и окружение",
+        "paragraphs": [
+          "Живые изгороди делят участок в 18 соток на несколько зон. В саду есть открытый бассейн, баня из сруба и детская площадка. На террасе у пруда сложен кирпичный мангал.",
+          "Особняк стоит на тихой тупиковой улице в предгорной части Медеуского района. Отсюда открывается вид на Заилийский Алатау."
+        ]
+      }
+    ],
+    "description": "У пруда в тени сосен расположилась крытая терраса с летней кухней и длинным обеденным столом. Здесь, в саду особняка в Юбилейном, можно принимать гостей с видом на воду.\n\nЭркеры, высокие арочные окна и парадная лестница с балюстрадой придают кирпичному особняку классический облик. В светлых комнатах тон задают лепнина и хрустальные люстры. В баре под кирпичными сводами тёмное дерево сочетается с бархатными шторами винного цвета.\n\nИз кухни-столовой на первом этаже можно выйти на террасу. Здесь же расположены комната отдыха, гостевая спальня и кабинет. В цоколе оборудовали домашний кинотеатр, вторую кухню, кладовую и постирочную.\n\nНа втором этаже четыре спальни, у каждой своя гардеробная и санузел. Весь третий этаж занимают апартаменты хозяев с отдельной гостиной, спальней, просторной гардеробной, ванной комнатой и балконом.\n\nВ доме недавно завершили ремонт. Все комнаты меблированы, можно сразу переехать.\n\nЖивые изгороди делят участок в 18 соток на несколько зон. В саду есть открытый бассейн, баня из сруба и детская площадка. На террасе у пруда сложен кирпичный мангал.\n\nОсобняк стоит на тихой тупиковой улице в предгорной части Медеуского района. Отсюда открывается вид на Заилийский Алатау.",
+    "features": [
+      "Вид на Заилийский Алатау",
+      "Отдельные апартаменты хозяев на третьем этаже",
+      "Гостевая спальня и кабинет на первом этаже",
+      "Домашний кинотеатр в цоколе",
+      "Крытая терраса с летней кухней и мангалом у пруда",
+      "Открытый бассейн и баня из сруба",
+      "Огороженный сад с живыми изгородями и детской площадкой",
+      "Отдельная котельная",
+      "Документы в порядке"
+    ],
+    "images": [
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338187/%D0%97%D0%B8%D0%BC%D0%BD%D1%8F%D1%8F_%D1%83%D1%81%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0_%D1%81%D1%80%D0%B5%D0%B4%D0%B8_%D0%B7%D0%B0%D1%81%D0%BD%D0%B5%D0%B6%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8_x60hio.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338162/%D0%A1%D0%BE%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B0%D1%8F_%D1%81_%D1%8F%D1%80%D0%BA%D0%B8%D0%BC_%D0%B4%D0%B8%D0%B2%D0%B0%D0%BD%D0%BE%D0%BC_%D0%B8_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%BD%D1%8B%D0%BC_%D0%B2%D0%B8%D0%B4%D0%BE%D0%BC_iiwuoi.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338204/%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D0%B0%D1%8F_%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B0%D1%8F_%D1%81_%D0%B0%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%BD%D0%BE%D0%B9_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%BE%D0%B9_lxnasg.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338199/%D0%A0%D0%BE%D1%81%D0%BA%D0%BE%D1%88%D0%BD%D0%B0%D1%8F_%D1%81%D0%BF%D0%B0%D0%BB%D1%8C%D0%BD%D1%8F_%D0%B2_%D1%81%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D1%85_%D1%82%D0%BE%D0%BD%D0%B0%D1%85_d0hebp.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338197/%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D0%B0%D1%8F_%D1%81%D0%BF%D0%B0%D0%BB%D1%8C%D0%BD%D1%8F_%D1%81_%D1%85%D1%80%D1%83%D1%81%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9_%D0%BB%D1%8E%D1%81%D1%82%D1%80%D0%BE%D0%B9_vsxr2h.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338193/%D0%A0%D0%BE%D1%81%D0%BA%D0%BE%D1%88%D0%BD%D0%B0%D1%8F_%D1%81%D0%BF%D0%B0%D0%BB%D1%8C%D0%BD%D1%8F_%D1%81_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%BD%D1%8B%D0%BC_%D0%BE%D0%BA%D0%BD%D0%BE%D0%BC_xeufov.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338166/%D0%A3%D1%8E%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%BF%D0%B0%D0%BB%D1%8C%D0%BD%D1%8F_%D1%81_%D0%B2%D0%B8%D0%B4%D0%BE%D0%BC_%D0%BD%D0%B0_%D0%B3%D0%BE%D1%80%D1%8B_oikweu.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338206/%D0%A1%D0%B8%D0%BC%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B0%D1%8F_%D1%81_%D1%85%D1%80%D1%83%D1%81%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9_%D0%BB%D1%8E%D1%81%D1%82%D1%80%D0%BE%D0%B9_gpgid5.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338158/%D0%A1%D0%BE%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B0%D1%8F_%D1%81_%D0%B7%D0%B0%D1%81%D0%BD%D0%B5%D0%B6%D0%B5%D0%BD%D0%BD%D1%8B%D0%BC_%D0%B1%D0%B0%D0%BB%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC_bbt5xr.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338155/%D0%A1%D0%BE%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B0%D1%8F_%D1%81_%D1%86%D0%B2%D0%B5%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%BC_%D0%B4%D0%B8%D0%B2%D0%B0%D0%BD%D0%BE%D0%BC_xeu66f.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338197/%D0%A0%D0%BE%D1%81%D0%BA%D0%BE%D1%88%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%85%D0%BE%D0%BB%D0%BB_%D1%81_%D0%BB%D0%B5%D1%81%D1%82%D0%BD%D0%B8%D1%86%D0%B5%D0%B9_uliwoc.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338166/%D0%A3%D1%8E%D1%82%D0%BD%D0%B0%D1%8F_%D0%BA%D1%83%D1%85%D0%BD%D1%8F_%D1%81_%D0%BA%D0%B0%D0%BC%D0%B8%D0%BD%D0%BE%D0%BC_%D0%B8_%D0%BE%D1%82%D1%80%D0%B0%D0%B6%D0%B0%D1%8E%D1%89%D0%B8%D0%BC_%D1%81%D1%82%D0%BE%D0%BB%D0%BE%D0%BC_vyb3er.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338191/%D0%A0%D0%BE%D1%81%D0%BA%D0%BE%D1%88%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%BA%D1%83%D1%85%D0%BD%D1%8F-%D1%81%D1%82%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81_%D0%BB%D1%8E%D1%81%D1%82%D1%80%D0%B0%D0%BC%D0%B8_rawrcb.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338190/%D0%9A%D0%B8%D1%80%D0%BF%D0%B8%D1%87%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BB_%D1%81_%D1%85%D1%80%D1%83%D1%81%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%BC_%D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%BC_svmu6c.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338171/%D0%A3%D1%8E%D1%82%D0%BD%D1%8B%D0%B9_%D0%B1%D0%B0%D1%80_%D0%B2_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%BC_%D1%81%D1%82%D0%B8%D0%BB%D0%B5_idccpl.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338193/%D0%9A%D0%B8%D1%80%D0%BF%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%BA%D0%B0_%D1%81_%D0%B1%D0%B0%D1%80%D1%85%D0%B0%D1%82%D0%BD%D1%8B%D0%BC%D0%B8_%D1%88%D1%82%D0%BE%D1%80%D0%B0%D0%BC%D0%B8_v7yrc1.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338205/%D0%A1%D0%BE%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81_%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B9_%D0%BD%D0%B8%D1%88%D0%B5%D0%B9_%D0%B8_%D0%BE%D1%80%D0%B0%D0%BD%D0%B6%D0%B5%D0%B2%D1%8B%D0%BC_%D1%88%D0%BA%D0%B0%D1%84%D0%BE%D0%BC_xki8fd.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338195/%D0%A0%D0%BE%D1%81%D0%BA%D0%BE%D1%88%D0%BD%D0%B0%D1%8F_%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81_%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B9_%D0%BF%D0%BE%D0%B4%D1%81%D0%B2%D0%B5%D1%82%D0%BA%D0%BE%D0%B9_%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B_ghqpuj.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338200/%D0%A1%D0%BE%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81_%D1%88%D0%B0%D1%85%D0%BC%D0%B0%D1%82%D0%BD%D1%8B%D0%BC_%D0%BF%D0%BE%D0%BB%D0%BE%D0%BC_bhccsw.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338177/%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9_%D0%B1%D0%B0%D0%BB%D0%BA%D0%BE%D0%BD_%D0%BD%D0%B0%D0%B4_%D0%B7%D0%B0%D1%81%D0%BD%D0%B5%D0%B6%D0%B5%D0%BD%D0%BD%D1%8B%D0%BC_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BE%D0%BC_devokx.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338179/%D0%97%D0%B0%D1%81%D0%BD%D0%B5%D0%B6%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D1%82%D0%B5%D1%80%D1%80%D0%B0%D1%81%D0%B0_%D1%81_%D0%BB%D0%B5%D1%82%D0%BD%D0%B5%D0%B9_%D0%BA%D1%83%D1%85%D0%BD%D0%B5%D0%B9_yoyf10.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338180/%D0%97%D0%B0%D1%81%D0%BD%D0%B5%D0%B6%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%8F%D0%BD%D0%BD%D0%B0%D1%8F_%D1%82%D0%B5%D1%80%D1%80%D0%B0%D1%81%D0%B0_%D1%81_%D0%B3%D1%80%D0%B8%D0%BB%D0%B5%D0%BC_assmya.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338187/%D0%97%D0%B0%D1%81%D0%BD%D0%B5%D0%B6%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B4%D0%BE%D0%BC%D0%B8%D0%BA_%D1%81_%D0%B2%D0%B5%D1%80%D0%B0%D0%BD%D0%B4%D0%BE%D0%B9_byfaoj.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338188/%D0%9F%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D1%83_%D0%B3%D0%BE%D1%80%D0%BD%D1%8B%D1%85_%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD_ncqkin.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338180/%D0%97%D0%B0%D1%81%D0%BD%D0%B5%D0%B6%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D1%83%D1%81%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0_%D1%81%D1%80%D0%B5%D0%B4%D0%B8_%D1%81%D0%BE%D1%81%D0%B5%D0%BD_zfvzp8.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338175/%D0%97%D0%B0%D1%81%D0%BD%D0%B5%D0%B6%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B4%D0%B2%D0%BE%D1%80_%D1%81_%D0%BE%D1%81%D0%BE%D0%B1%D0%BD%D1%8F%D0%BA%D0%BE%D0%BC_%D0%B8_%D0%B8%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%BE%D0%B9_frao5b.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338161/%D0%A1%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D0%B0%D1%8F_%D1%82%D0%B5%D1%80%D1%80%D0%B0%D1%81%D0%B0_%D1%83_%D1%81%D0%B0%D0%B4%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE_%D0%BF%D1%80%D1%83%D0%B4%D0%B0_ecww6z.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338168/%D0%A2%D0%B8%D1%85%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4_%D1%81_%D0%BF%D1%80%D1%83%D0%B4%D0%BE%D0%BC_%D0%B8_%D1%81%D0%BE%D1%81%D0%BD%D0%B0%D0%BC%D0%B8_qlieb8.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797338184/%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%B9_%D1%87%D0%B0%D1%81_%D0%B2_%D1%81%D0%B0%D0%B4%D1%83_%D1%83_%D0%BF%D1%80%D1%83%D0%B4%D0%B0_uejil8.png"
+    ],
+    "featured": false,
+    "status": "available",
+    "catalog_attributes": {
+      "levels": "3 этажа и цоколь",
+      "land_use": "ИЖС",
+      "furnishing": "Полная",
+      "terrace": "Терраса и балкон",
+      "storage": "В цоколе",
+      "access": "Асфальтированный",
+      "heating": "Автономное газовое",
+      "gas": "Магистральный",
+      "water": "Центральное",
+      "sewer": "Центральная",
+      "power": "Трёхфазное",
+      "internet": "Подключён",
+      "security": "Охрана, видеонаблюдение и сигнализация",
+      "guest_house": "Баня из сруба, летняя кухня, котельная"
+    },
+    "seo_description": "Кирпичный особняк 950 м² в Юбилейном, Алматы. Шесть спален, домашний кинотеатр и сад на 18 сотках с прудом, открытым бассейном и баней из сруба. DARS CAPITAL.",
+    "description_disclosures": []
   }
 ]
