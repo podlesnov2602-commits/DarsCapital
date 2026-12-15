@@ -10,6 +10,7 @@ import './styles/luxury.css';
 
 // Components
 import Layout from './components/Layout';
+import { isQuizDomain, QuizWidget } from './components/QuizWidget';
 
 // Pages
 import HomePage from './pages/HomePage';
@@ -26,6 +27,7 @@ function App() {
       <Toaster position="top-center" richColors />
       <BrowserRouter>
         <Routes>
+          {isQuizDomain() && <Route path="/quiz" element={<QuizWidget />} />}
           <Route path="/" element={<Layout />}>
             <Route index element={<HomePage />} />
             <Route path="apartments" element={<CategoryPage key="apartment" category="apartment" />} />

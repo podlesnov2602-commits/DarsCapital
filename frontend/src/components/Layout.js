@@ -2,6 +2,7 @@ import React, { useState, useEffect, useLayoutEffect } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X, Instagram, Phone, Mail } from 'lucide-react';
 import useReveal from '../hooks/useReveal';
+import QuizPopup from './QuizWidget';
 
 const Layout = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -181,6 +182,8 @@ const Layout = () => {
           </div>
         </div>
       </footer>
+
+      <QuizPopup />
 
       {/* Floating WhatsApp Button */}
       <a
