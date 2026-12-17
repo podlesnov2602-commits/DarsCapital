@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useLayoutEffect } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { Menu, X, Instagram, Phone, Mail } from 'lucide-react';
+import { Menu, X, Star, Instagram, Phone, Mail } from 'lucide-react';
+import { useFavorites } from './Favorites';
 import useReveal from '../hooks/useReveal';
 import QuizPopup from './QuizWidget';
 
@@ -8,6 +9,8 @@ const Layout = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const { items } = useFavorites();
+  const favoritesTitle = items.length ? `Избранное (${items.length})` : 'Избранное';
   useReveal(location.pathname);
   // The router handles scrolling itself: the browser must not put a page back at its old position.
   useEffect(() => {
@@ -39,6 +42,7 @@ const Layout = () => {
     { title: 'Коммерция', path: '/commerce' },
     { title: 'О нас', path: '/about' },
     { title: 'Контакты', path: '/contact' },
+    { title: favoritesTitle, path: '/favorites' },
   ];
 
   return (
@@ -70,10 +74,22 @@ const Layout = () => {
                   location.pathname === link.path ? 'text-white' : 'text-white/80'
                 }`}
               >
+                {link.path === '/favorites' && <Star size={16} aria-hidden="true" className="estate-nav-star" />}
                 {link.title}
               </Link>
             ))}
           </nav>
+
+          <Link
+            to="/favorites"
+            aria-label={favoritesTitle}
+            aria-current={location.pathname === '/favorites' ? 'page' : undefined}
+            className="estate-favorites-shortcut lg:hidden"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            <Star size={23} strokeWidth={1.65} aria-hidden="true" />
+            {items.length > 0 && <span>{items.length}</span>}
+          </Link>
 
           {/* Mobile Menu Button */}
           <button
@@ -103,6 +119,7 @@ const Layout = () => {
                 key={link.path}
                 to={link.path}
                 aria-current={location.pathname === link.path ? 'page' : undefined}
+                onClick={() => setIsMenuOpen(false)}
                 className={`py-4 text-center text-sm uppercase tracking-wider border-b border-white/10 ${
                   location.pathname === link.path ? 'estate-logo-accent font-semibold' : 'text-white'
                 }`}

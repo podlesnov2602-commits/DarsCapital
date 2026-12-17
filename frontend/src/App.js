@@ -7,13 +7,16 @@ import '@/App.css';
 import './index.css';
 import './styles/estate.css';
 import './styles/luxury.css';
+import './styles/favorites.css';
 
 // Components
 import Layout from './components/Layout';
+import { FavoritesProvider } from './components/Favorites';
 import { isQuizDomain, QuizWidget } from './components/QuizWidget';
 
 // Pages
 import HomePage from './pages/HomePage';
+import FavoritesPage from './pages/FavoritesPage';
 import CategoryPage from './pages/CategoryPage';
 import PropertyDetail from './pages/PropertyDetail';
 import AboutPage from './pages/AboutPage';
@@ -28,11 +31,12 @@ function App() {
       <BrowserRouter>
         <Routes>
           {isQuizDomain() && <Route path="/quiz" element={<QuizWidget />} />}
-          <Route path="/" element={<Layout />}>
+          <Route path="/" element={<FavoritesProvider><Layout /></FavoritesProvider>}>
             <Route index element={<HomePage />} />
             <Route path="apartments" element={<CategoryPage key="apartment" category="apartment" />} />
             <Route path="villas" element={<CategoryPage key="villa" category="villa" />} />
             <Route path="commerce" element={<CategoryPage key="commerce" category="commerce" />} />
+            <Route path="favorites" element={<FavoritesPage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="contact" element={<ContactPage />} />
             <Route path="privacy-policy" element={<PrivacyPolicyPage />} />

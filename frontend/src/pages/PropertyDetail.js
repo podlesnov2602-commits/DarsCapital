@@ -6,6 +6,7 @@ import ZoomablePhoto from '../components/ZoomablePhoto';
 import GoogleMapEmbed from '../components/GoogleMapEmbed';
 import NotFoundPage from './NotFoundPage';
 import propertiesData from '../data/properties.json';
+import { FavoriteButton } from '../components/Favorites';
 import PropertyCard from '../components/PropertyCard';
 import PropertyDescription from '../components/PropertyDescription';
 import PropertySpecifications from '../components/PropertySpecifications';
@@ -82,20 +83,24 @@ const PropertyDetail = () => {
           <nav className="estate-breadcrumb" aria-label="Навигация"><Link to="/">Главная</Link><span>/</span><Link to={currentPropertyType.path}>{currentPropertyType.label}</Link></nav>
 <div className="estate-gallery-grid grid grid-cols-1 lg:grid-cols-12 gap-4">
             {/* Main Image */}
-            <div
-              className="estate-main-photo lg:col-span-9 h-[400px] md:h-[600px] relative overflow-hidden group cursor-pointer"
-              role="button" tabIndex={0} aria-label="Открыть фотогалерею"
-              onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setIsFullscreenGalleryOpen(true); } }}
-              onClick={() => setIsFullscreenGalleryOpen(true)}
-            >
-              <img
-                src={property.images[activeImage]}
-                alt={property.title}
-                className="w-full h-full object-cover transition-transform duration-700"
-              />
-              <div className="absolute top-4 left-4 bg-white/90 px-4 py-1 text-xs uppercase tracking-wider font-semibold">
-                {statusLabel(property)}
-              </div><span className="estate-gallery-caption">Открыть галерею · {property.images.length} фото</span>
+            <div className="estate-main-photo lg:col-span-9 h-[400px] md:h-[600px] relative overflow-hidden">
+              <button
+                type="button"
+                className="estate-open-gallery"
+                aria-label="Открыть фотогалерею"
+                onClick={() => setIsFullscreenGalleryOpen(true)}
+              >
+                <img
+                  src={property.images[activeImage]}
+                  alt={property.title}
+                  className="w-full h-full object-cover transition-transform duration-700"
+                />
+                <span className="absolute top-4 left-4 bg-white/90 px-4 py-1 text-xs uppercase tracking-wider font-semibold">
+                  {statusLabel(property)}
+                </span>
+                <span className="estate-gallery-caption">Открыть галерею · {property.images.length} фото</span>
+              </button>
+              <FavoriteButton property={property} />
             </div>
 
             {/* Thumbnails */}
