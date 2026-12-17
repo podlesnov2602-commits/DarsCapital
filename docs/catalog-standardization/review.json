@@ -1108,7 +1108,7 @@
   {
     "id": "116",
     "title": "Резиденция с садом на 45 сотках в мкр. Актобе",
-    "hidden": false,
+    "hidden": true,
     "words": 222,
     "result": "reviewed",
     "issues": [],
