@@ -329,35 +329,45 @@
 }
 
 @media (min-width: 1024px) {
-  .estate-property-body { padding-block: 6px 72px; }
-  .estate-property-heading { margin-bottom: 32px; gap: 6%; }
-  .estate-property-location { font-size: 16px; }
-  .estate-detail-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
-    grid-template-rows: auto auto 1fr;
-    column-gap: 6%;
-    align-items: start;
+  /* A single reading column below the full-width gallery. */
+  .estate-detail .estate-property-body {
+    max-width: 916px;
+    padding-block: 8px 72px;
   }
-  .estate-highlights { grid-column: 1 / -1; margin-bottom: 40px; }
-  .estate-detail-copy { grid-area: 2 / 1 / 4 / 2; margin-top: 0; }
-  .estate-specification-group {
-    grid-area: 2 / 2;
-    padding: 24px clamp(20px, 2.1vw, 32px) 14px;
-    background: var(--estate-paper);
-    border: 0;
+  .estate-property-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
     margin-bottom: 28px;
+    text-align: center;
   }
-  .estate-specification-group h2 > span {
-    display: block;
-    font-size: 25px;
-    line-height: 1.3;
-    margin-bottom: 18px;
+  .estate-property-location { justify-content: center; font-size: 16px; }
+  .estate-primary-price { text-align: center; }
+  .estate-primary-price p { font-size: 34px; }
+  .estate-highlights dl[data-count] > div { padding-inline: 12px; text-align: center; }
+  .estate-highlights dt, .estate-specification-group button { justify-content: center; }
+  .estate-highlights dd { font-size: 19px; }
+  .estate-specifications > div {
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    font-size: 15px;
   }
-  .estate-specification-group button { display: none; }
-  .estate-specifications[data-expanded="false"] { display: block; }
-  .estate-contact-column { grid-area: 3 / 2; align-self: stretch; }
+  .estate-detail-copy { margin-top: 40px; }
+  .estate-description { max-width: none; margin-bottom: 40px; }
+  .estate-description-section p, .estate-description-section ul { font-size: 18px; }
   .estate-description-section + .estate-description-section { margin-top: 34px; }
+  .estate-equipment-details ul { grid-template-columns: 1fr; font-size: 16px; }
+  .estate-viewing-card {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    text-align: center;
+    padding: 36px 8%;
+  }
+  .estate-viewing-card > :first-child,
+  .estate-viewing-card .estate-consultant-title, .estate-viewing-card .estate-viewing-note { grid-column: 1 / -1; }
+  .estate-viewing-card .estate-consultant-title { margin: 6px 0 10px; }
+  .estate-viewing-card > div:not(:first-child) { margin: 0; padding: 0; border: 0; }
 }
 
 @media print {
