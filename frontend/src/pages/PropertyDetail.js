@@ -161,85 +161,90 @@ const PropertyDetail = () => {
         </div>, document.body
       )}
 
-          <header className="estate-property-heading">              <div className="mb-6 flex items-center gap-2 text-[#175CD3] text-sm uppercase tracking-widest font-semibold">
-                <span>{property.type_label || currentPropertyType.label}</span>
-              </div>
-
-              <h1 className="text-3xl md:text-5xl font-serif text-primary mb-6 leading-tight lining-nums">
-                {property.title}
-              </h1>
-
-              {property.location && <div className="flex items-center text-muted-foreground mb-10 text-lg">
-                <MapPin size={20} className="text-accentblue mr-2" />
+      <div className="estate-property-body container mx-auto px-4 md:px-8">
+        <header className="estate-property-heading">
+          <div>
+            <p className="estate-eyebrow">{property.type_label || currentPropertyType.label}</p>
+            <h1>{property.title}</h1>
+            {property.location && (
+              <p className="estate-property-location">
+                <MapPin size={17} aria-hidden="true" />
                 {property.location}
-              </div>}
-
-<div className="estate-primary-price"><span>{isRental(property)?'Аренда в месяц':'Стоимость'}</span><p>{formatPrice(property.price,isRental(property))}</p></div></header>
-      {/* Main Content Area */}
-      <section className="py-16">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="estate-specification-group">
-            <PropertySpecifications property={property}/>
-            <PropertySpecifications property={property} additional/>
+              </p>
+            )}
           </div>
-          <div className="estate-detail-grid grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+          <div className="estate-primary-price">
+            <span>{isRental(property) ? 'Аренда в месяц' : 'Стоимость'}</span>
+            <p>{formatPrice(property.price, isRental(property))}</p>
+          </div>
+        </header>
 
-            {/* Left Column - Details */}
-            <div className="estate-detail-copy lg:col-span-2">
-              {property.rental_options?.length > 0 && <section className="estate-rental-options"><h2>Доступные площади</h2><ul>{property.rental_options.map(option=><li key={option.label}><strong>{option.label} · {number(option.area)} м²</strong><span>{formatPrice(option.monthly,true)}</span><small>{number(option.rate)} ₸/м² в месяц</small></li>)}</ul></section>}
-              <PropertyDescription property={property}/>
+        <div className="estate-detail-grid">
+          <PropertySpecifications key={property.id} property={property} />
+          <div className="estate-detail-copy">
+            {property.rental_options?.length > 0 && (
+              <section className="estate-rental-options">
+                <h2>Доступные площади</h2>
+                <ul>
+                  {property.rental_options.map(option => (
+                    <li key={option.label}>
+                      <strong>{option.label} · {number(option.area)} м²</strong>
+                      <span>{formatPrice(option.monthly, true)}</span>
+                      <small>{number(option.rate)} ₸/м² в месяц</small>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            <PropertyDescription property={property} />
 
-              {/* Features */}
-              {property.features && property.features.length > 0 && (
-                <details className="estate-features-panel estate-equipment-details mb-12 bg-muted p-8">
-                  <summary>Оснащение</summary>
-                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {property.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-3">
-                        <Check size={20} className="text-accentblue mt-0.5 flex-shrink-0" />
-                        <span className="text-foreground/85">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
+            {/* Features */}
+            {property.features && property.features.length > 0 && (
+              <details key={property.id} className="estate-features-panel estate-equipment-details">
+                <summary>Оснащение</summary>
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {property.features.map((feature, idx) => (
+                    <li key={idx} className="flex items-start gap-3">
+                      <Check size={20} className="text-accentblue mt-0.5 flex-shrink-0" />
+                      <span className="text-foreground/85">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
 
-              {(property.location || property.map_url) && <div className="mb-12">
-                <h3 className="text-2xl font-serif text-primary mb-6">На карте</h3>
-                <GoogleMapEmbed
-                  title={property.title}
-                  location={property.location}
-                  mapUrl={property.map_url}
-                  heightClassName="h-80"
-                />
-              </div>}
+            {(property.location || property.map_url) && <div className="mb-12">
+              <h3 className="text-2xl font-serif text-primary mb-6">На карте</h3>
+              <GoogleMapEmbed
+                title={property.title}
+                location={property.location}
+                mapUrl={property.map_url}
+                heightClassName="h-80"
+              />
+            </div>}
+          </div>
 
-            </div>
+          <div className="estate-contact-column" aria-label="Связь с агентом DARS CAPITAL">
+            <div className="estate-viewing-card sticky top-24 md:top-28 bg-white border border-border p-5 sm:p-8 shadow-[0_18px_36px_rgba(15,31,58,0.12)]">
+              <div className="text-sm text-muted-foreground uppercase tracking-wider mb-2">DARS CAPITAL</div>
+              <h2 className="estate-consultant-title">Индивидуальный просмотр</h2>
 
-            {/* Right Column - Sidebar / Form */}
-            <div className="estate-contact-column lg:col-span-1" aria-label="Связь с агентом DARS CAPITAL">
-              <div className="estate-viewing-card sticky top-24 md:top-28 bg-white border border-border p-5 sm:p-8 shadow-[0_18px_36px_rgba(15,31,58,0.12)]">
-                <div className="text-sm text-muted-foreground uppercase tracking-wider mb-2">DARS CAPITAL</div>
-                <h2 className="estate-consultant-title">Индивидуальный просмотр</h2>
+              <p className="estate-viewing-note">Уточните детали и выберите время просмотра.</p>
+              <div className="space-y-4 mb-8">
+                <a href={`https://wa.me/77077157249?text=${encodeURIComponent(`Здравствуйте! Хочу записаться на просмотр объекта № ${property.id}: ${property.title}`)}`} target="_blank" rel="noopener noreferrer" className="estate-cta-button estate-cta-whatsapp">
+                  Записаться на просмотр
+                </a>
+              </div>
 
-                <p className="estate-viewing-note">Уточните детали и выберите время просмотра.</p><div className="space-y-4 mb-8">
-                  <a href={`https://wa.me/77077157249?text=${encodeURIComponent(`Здравствуйте! Хочу записаться на просмотр объекта № ${property.id}: ${property.title}`)}`} target="_blank" rel="noopener noreferrer" className="estate-cta-button estate-cta-whatsapp">
-                    Записаться на просмотр
-                  </a>
-                </div>
-
-                <div className="border-t border-border pt-8">
-                  
-                  <a href="tel:+77077157249" className="estate-cta-button estate-cta-call">
-                    Позвонить
-                  </a>
-                </div>
+              <div className="border-t border-border pt-8">
+                <a href="tel:+77077157249" className="estate-cta-button estate-cta-call">
+                  Позвонить
+                </a>
               </div>
             </div>
-
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Similar Properties */}
       {similarProperties.length > 0 && (
