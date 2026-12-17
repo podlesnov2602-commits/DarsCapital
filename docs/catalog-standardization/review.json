@@ -1228,7 +1228,7 @@
   {
     "id": "121",
     "title": "Квартира с видом на Кок-Тобе в ЖК «Европолис»",
-    "hidden": false,
+    "hidden": true,
     "words": 230,
     "result": "reviewed",
     "issues": [],
