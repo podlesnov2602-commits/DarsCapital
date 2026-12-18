@@ -7236,5 +7236,113 @@
     },
     "seo_description": "Кирпичный особняк 950 м² в Юбилейном, Алматы. Шесть спален, домашний кинотеатр и сад на 18 сотках с прудом, открытым бассейном и баней из сруба. DARS CAPITAL.",
     "description_disclosures": []
+  },
+  {
+    "id": "123",
+    "title": "Резиденция в Бутаковке с выходом в сосновый бор",
+    "type": "villa",
+    "type_label": "Дом",
+    "location": "Медеуский район, мкр. Бутаковка",
+    "map_url": "https://yandex.ru/map-widget/v1/?um=constructor%3A041c90020c7198c5946f75598ab5d10b51f10ba1d7f0b915d4d55006736de08d&source=constructor",
+    "price": 2500000000,
+    "area": 1200,
+    "area_unit": "м²",
+    "plot_size": 40,
+    "rooms": 9,
+    "bedrooms": 5,
+    "floors": 4,
+    "year_built": 2016,
+    "ceiling_height": 3.5,
+    "building_type": "Монолитный каркас с кирпичным заполнением",
+    "condition": "Свежий ремонт",
+    "parking": "Гараж",
+    "short_description": "Из сада резиденции в Бутаковке можно выйти прямо в сосновый бор. На участке в 40 соток с видом на горы обустроены открытый бассейн, патио и отдельный банный комплекс.",
+    "description_sections": [
+      {
+        "title": "Об объекте",
+        "paragraphs": [
+          "Из сада резиденции в Бутаковке можно выйти прямо в сосновый бор. На участке в 40 соток с видом на горы обустроены открытый бассейн, патио и отдельный банный комплекс."
+        ]
+      },
+      {
+        "title": "Архитектура и интерьер",
+        "paragraphs": [
+          "Особняк построен по индивидуальному проекту. Фасады облицованы натуральным травертином и гранитом. В парадном зале свет из высоких окон ложится на художественный паркет из дуба. Плавные линии орнамента вокруг центральной розетки перекликаются с ажурным рисунком перил на лестнице.",
+          "Для приёма гостей на первом этаже отведены два зала, один из них площадью около 100 м². Здесь же находятся каминная зона, столовая, кабинет и ещё одна комната. Из отдельной кухни с островом удобно выйти на боковую террасу и накрыть стол к завтраку."
+        ]
+      },
+      {
+        "title": "Семейные этажи",
+        "paragraphs": [
+          "В каждой из трёх спален на втором этаже есть гардеробная и собственный санузел. В одной из них у окон разместили диван и кресло. Ещё две спальни с отдельными санузлами занимают третий этаж."
+        ]
+      },
+      {
+        "title": "Два бассейна и сад",
+        "paragraphs": [
+          "В цоколе рядом с крытым бассейном оборудована сауна. На этом же уровне находятся тренажёрный зал, бильярдная и домашний кинотеатр, а также постирочная и хозяйственные помещения.",
+          "В саду мощёные дорожки проходят между газонами и хвойными деревьями. Летом можно плавать в открытом бассейне и собираться за столом в беседке или под шатрами. В отдельном банном комплексе есть просторная комната отдыха.",
+          "Дом расположен на охраняемой территории выше шлагбаума. На участке есть гараж и отдельный дом для охраны."
+        ]
+      }
+    ],
+    "description": "Из сада резиденции в Бутаковке можно выйти прямо в сосновый бор. На участке в 40 соток с видом на горы обустроены открытый бассейн, патио и отдельный банный комплекс.\n\nОсобняк построен по индивидуальному проекту. Фасады облицованы натуральным травертином и гранитом. В парадном зале свет из высоких окон ложится на художественный паркет из дуба. Плавные линии орнамента вокруг центральной розетки перекликаются с ажурным рисунком перил на лестнице.\n\nДля приёма гостей на первом этаже отведены два зала, один из них площадью около 100 м². Здесь же находятся каминная зона, столовая, кабинет и ещё одна комната. Из отдельной кухни с островом удобно выйти на боковую террасу и накрыть стол к завтраку.\n\nВ каждой из трёх спален на втором этаже есть гардеробная и собственный санузел. В одной из них у окон разместили диван и кресло. Ещё две спальни с отдельными санузлами занимают третий этаж.\n\nВ цоколе рядом с крытым бассейном оборудована сауна. На этом же уровне находятся тренажёрный зал, бильярдная и домашний кинотеатр, а также постирочная и хозяйственные помещения.\n\nВ саду мощёные дорожки проходят между газонами и хвойными деревьями. Летом можно плавать в открытом бассейне и собираться за столом в беседке или под шатрами. В отдельном банном комплексе есть просторная комната отдыха.\n\nДом расположен на охраняемой территории выше шлагбаума. На участке есть гараж и отдельный дом для охраны.",
+    "features": [
+      "Прямой выход из сада в сосновый бор",
+      "Индивидуальный проект с учётом сейсмических особенностей региона",
+      "Кладка в 2,5 кирпича с дополнительным утеплением",
+      "Отделка фасадов натуральным травертином и гранитом",
+      "Итальянская сантехника и фурнитура",
+      "Каминная зона и зал площадью около 100 м²",
+      "Домашний кинотеатр, бильярдная и тренажёрный зал",
+      "Открытый бассейн, патио, беседка и летние шатры",
+      "Собственная трансформаторная подстанция"
+    ],
+    "images": [
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596103/%D0%A1%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D0%B0%D1%8F_%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B0%D1%8F_%D1%81_%D0%BC%D1%8F%D0%B3%D0%BA%D0%B8%D0%BC_%D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%BC_dlw7be.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596101/%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D0%B0%D1%8F_%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B0%D1%8F_%D1%81_%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D1%8B%D0%BC_%D1%88%D0%B0%D1%80%D0%BE%D0%BC_ktyfzg.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596102/%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D0%B0%D1%8F_%D1%81%D0%BF%D0%B0%D0%BB%D1%8C%D0%BD%D1%8F_%D1%81_%D1%81%D0%B5%D1%80%D0%B5%D0%B1%D1%80%D1%8F%D0%BD%D0%BE%D0%B9_%D0%BA%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%D1%8E_nwibj7.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596101/%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D0%B0%D1%8F_%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D0%BF%D0%B0%D0%BB%D1%8C%D0%BD%D1%8F_%D1%81_%D0%B2%D0%B8%D1%82%D1%80%D0%B0%D0%B6%D0%BD%D0%BE%D0%B9_%D0%BB%D0%B0%D0%BC%D0%BF%D0%BE%D0%B9_p7ebai.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596104/%D0%91%D0%B5%D1%81%D1%88%D0%BE%D0%B2%D0%BD%D0%B0%D1%8F_%D1%80%D0%B5%D1%82%D1%83%D1%88%D1%8C_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%8F%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BF%D0%BE%D0%BB%D0%B0_dyqxi9.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596104/%D0%A1%D0%BF%D0%B0%D0%BB%D1%8C%D0%BD%D1%8F_%D1%81_%D0%BB%D0%B5%D0%BF%D0%BD%D0%B8%D0%BD%D0%BE%D0%B9_%D0%B8_%D0%BB%D1%8E%D1%81%D1%82%D1%80%D0%BE%D0%B9_zpyft0.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596102/%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D0%B0%D1%8F_%D1%81%D0%BF%D0%B0%D0%BB%D1%8C%D0%BD%D1%8F_%D1%81_%D0%B1%D0%B5%D0%B7%D1%83%D0%BF%D1%80%D0%B5%D1%87%D0%BD%D1%8B%D0%BC_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5%D1%82%D0%BE%D0%BC_um4qet.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596102/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4%D0%BD%D1%8B%D0%B9_%D0%B1%D0%B0%D1%80%D1%85%D0%B0%D1%82%D0%BD%D1%8B%D0%B9_%D0%B4%D0%B8%D0%B2%D0%B0%D0%BD_lnvh1r.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596105/%D0%93%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B0%D1%8F_%D0%B2_%D0%BC%D1%8F%D0%B3%D0%BA%D0%BE%D0%BC_%D1%80%D0%B0%D1%81%D1%81%D0%B5%D1%8F%D0%BD%D0%BD%D0%BE%D0%BC_%D1%81%D0%B2%D0%B5%D1%82%D0%B5_zznbjo.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596102/%D0%A1%D0%BE%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B0%D1%8F_%D1%81_%D0%A2%D0%92-%D0%B7%D0%BE%D0%BD%D0%BE%D0%B9_vat4uj.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596102/%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D1%8B%D0%B9_%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%85%D0%BE%D0%BB%D0%BB_%D1%81_%D0%BC%D1%80%D0%B0%D0%BC%D0%BE%D1%80%D0%BD%D1%8B%D0%BC_%D0%BF%D0%BE%D0%BB%D0%BE%D0%BC_kepvab.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596102/%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D1%8B%D0%B9_%D0%BA%D0%BE%D1%80%D0%B8%D0%B4%D0%BE%D1%80_%D1%81_%D0%BC%D1%8F%D0%B3%D0%BA%D0%B8%D0%BC_%D0%BF%D0%BE%D1%82%D0%BE%D0%BB%D0%BA%D0%BE%D0%BC_tdgi2b.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596104/%D0%AD%D0%BB%D0%B5%D0%B3%D0%B0%D0%BD%D1%82%D0%BD%D0%B0%D1%8F_%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B0%D1%8F_%D1%81_%D1%85%D1%80%D1%83%D1%81%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9_%D0%BB%D1%8E%D1%81%D1%82%D1%80%D0%BE%D0%B9_ukz6cu.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596100/%D0%9B%D0%B5%D1%81%D1%82%D0%BD%D0%B8%D1%86%D0%B0_%D1%81_%D0%B7%D0%BE%D0%BB%D0%BE%D1%82%D1%8B%D0%BC%D0%B8_%D0%BF%D0%B5%D1%80%D0%B8%D0%BB%D0%B0%D0%BC%D0%B8_fe9qd6.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596100/%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D0%B0%D1%8F_%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B0%D1%8F_%D1%81_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5%D1%82%D0%BE%D0%BC_ikpqiz.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596099/%D0%96%D1%91%D0%BB%D1%82%D0%B0%D1%8F_%D0%B0%D1%80%D0%BA%D0%B0_%D0%BD%D0%B0%D0%B4_%D1%83%D0%B7%D0%BE%D1%80%D1%87%D0%B0%D1%82%D1%8B%D0%BC_%D0%BF%D0%BE%D0%BB%D0%BE%D0%BC_gmztf6.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596104/%D0%AD%D0%BB%D0%B5%D0%B3%D0%B0%D0%BD%D1%82%D0%BD%D0%B0%D1%8F_%D0%BA%D1%80%D0%B5%D0%BC%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BA%D1%83%D1%85%D0%BD%D1%8F_%D1%81_%D0%B7%D0%BE%D0%BB%D0%BE%D1%82%D1%8B%D0%BC_%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%D0%BE%D0%BC_tnn5km.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596103/%D0%A1%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B9_%D1%81%D0%B2%D0%B5%D1%82_%D0%B2_%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B9_%D0%BA%D1%83%D1%85%D0%BD%D0%B5_qpywz1.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596103/%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%BD%D0%B0_%D1%84%D0%BE%D0%BD%D0%B5_%D0%B1%D0%B5%D0%B6%D0%B5%D0%B2%D0%BE%D0%B9_%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9_%D0%BF%D0%BB%D0%B8%D1%82%D0%BA%D0%B8_btsj0r.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596105/%D0%92%D0%BE%D1%81%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B5%D0%BB%D0%B0%D1%8F_%D0%BA%D1%80%D1%8B%D1%88%D0%BA%D0%B0_%D1%83%D0%BD%D0%B8%D1%82%D0%B0%D0%B7%D0%B0_k40iop.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596099/%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D0%B0%D1%8F_%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81_%D0%BC%D1%80%D0%B0%D0%BC%D0%BE%D1%80%D0%BD%D0%BE%D0%B9_%D0%BF%D0%BB%D0%B8%D1%82%D0%BA%D0%BE%D0%B9_usncxa.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596105/%D0%91%D0%B0%D1%81%D1%81%D0%B5%D0%B9%D0%BD_%D1%81_%D0%B3%D0%BB%D1%8F%D0%BD%D1%86%D0%B5%D0%B2%D1%8B%D0%BC%D0%B8_%D1%81%D0%B8%D0%BD%D0%B8%D0%BC%D0%B8_%D0%BE%D1%82%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%D0%BC%D0%B8_lfwv5n.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596101/%D0%A1%D0%B0%D1%83%D0%BD%D0%B0_%D1%81_%D0%B2%D0%BE%D1%81%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%8F%D0%BD%D0%BD%D0%BE%D0%B9_%D1%84%D0%B0%D0%BA%D1%82%D1%83%D1%80%D0%BE%D0%B9_ifhukv.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596103/%D0%A1%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B9_%D0%B4%D0%B2%D0%BE%D1%80_%D1%83_%D0%BB%D0%B5%D1%81%D0%BD%D0%BE%D0%B3%D0%BE_%D1%81%D0%BA%D0%BB%D0%BE%D0%BD%D0%B0_clwapv.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596103/%D0%A1%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B9_%D1%81%D0%B0%D0%B4%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BF%D0%B0%D0%B2%D0%B8%D0%BB%D1%8C%D0%BE%D0%BD_%D1%81_%D0%B7%D0%B0%D0%BD%D0%B0%D0%B2%D0%B5%D1%81%D1%8F%D0%BC%D0%B8_luf1uv.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596103/%D0%A1%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B9_%D0%B4%D0%BE%D0%BC_%D1%81_%D0%BC%D0%B0%D0%BD%D1%81%D0%B0%D1%80%D0%B4%D0%BE%D0%B9_xe8dnf.png",
+      "https://res.cloudinary.com/ddr5ek7jn/image/upload/v1797596098/%D0%97%D0%B0%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D0%B4%D0%BE%D0%BC_%D1%81_%D0%B2%D1%8B%D1%80%D0%BE%D0%B2%D0%BD%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9_%D0%BF%D0%B5%D1%80%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B8%D0%B2%D0%BE%D0%B9_ptbu8r.png"
+    ],
+    "featured": false,
+    "status": "available",
+    "catalog_attributes": {
+      "levels": "3 жилых этажа и цоколь",
+      "land_use": "ИЖС",
+      "flooring": "Художественный паркет из дуба",
+      "terrace": "Боковая терраса с выходом из кухни",
+      "gas": "Магистральный",
+      "water": "Собственная артезианская скважина",
+      "power": "Трёхфазное",
+      "security": "Охрана и шлагбаум",
+      "guest_house": "Банный комплекс и дом для охраны",
+      "spa": "Крытый бассейн и сауна в цоколе"
+    },
+    "search_title": "Особняк в Бутаковке, Керей-Жанибек Хандар, Достык, 1 200 м², 40 соток",
+    "seo_description": "Дом 1 200 м² в Бутаковке, Алматы. Пять спален, два бассейна и банный комплекс на 40 сотках. Из сада можно выйти прямо в сосновый бор. DARS CAPITAL.",
+    "description_disclosures": []
   }
 ]
