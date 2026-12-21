@@ -804,7 +804,7 @@
   {
     "id": "69",
     "title": "Abulkhair Garden: дом с баней и плодовым садом",
-    "hidden": false,
+    "hidden": true,
     "words": 140,
     "result": "reviewed",
     "issues": [],
@@ -1285,6 +1285,28 @@
     ],
     "locationSources": [
       "https://www.gov.kz/org/almaty/press/news/details/875203"
+    ]
+  },
+  {
+    "id": "124",
+    "title": "Квартира с двумя спальнями в Jasyl Residence",
+    "hidden": false,
+    "words": 190,
+    "result": "reviewed",
+    "issues": [],
+    "source": "Описание, карта и 14 фотографий владельца от 21.12.2026",
+    "editorialRevision": "new-listing-2026-12-21",
+    "sectionCount": 4,
+    "disclosures": 0,
+    "notes": [
+      "Улица Машхура Жусупа, 30. В публичной карточке адрес указан без номера дома, как у других квартир каталога.",
+      "Две спальни видны на фотографиях. Для санузлов сохранено значение «2 и более». Охраняемая парковка расположена рядом с домом.",
+      "Все 14 фотографий открылись. Порядок владельца сохранён.",
+      "Сертификация дома подтверждена в реестре BREEAM. В публикации Jasyl Residence указано 16 квартир."
+    ],
+    "locationSources": [
+      "https://tools.breeam.com/projects/explore/buildings.jsp?Submit=Search&assessor=&buildingName=&certBody=&certNo=&client=&countryID=398&developer=&location=almaty&partid=10023&projectType=&rating=&sectionid=0",
+      "https://www.linkedin.com/posts/lukaszskowronski_jasyl-residence-for-purchase-of-apartments-activity-7030428214338437120-q1gl"
     ]
   }
 ]
