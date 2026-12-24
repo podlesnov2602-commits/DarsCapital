@@ -7550,6 +7550,7 @@
     "price": 550000000,
     "area": 741,
     "area_unit": "м²",
+    "plot_size": 16,
     "rooms": 7,
     "bedrooms": 5,
     "year_built": 2011,
@@ -7620,6 +7621,7 @@
     "featured": false,
     "status": "available",
     "catalog_attributes": {
+      "land_use": "ИЖС",
       "layout": "Мансарда свободной планировки",
       "terrace": "Выход из гостиной на террасу",
       "security": "Отдельный пост охраны",
