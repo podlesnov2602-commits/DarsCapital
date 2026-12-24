@@ -1029,7 +1029,7 @@
   {
     "id": "111",
     "title": "Дом со SPA и панорамной террасой в Коктобе",
-    "hidden": false,
+    "hidden": true,
     "words": 143,
     "result": "reviewed",
     "issues": [],

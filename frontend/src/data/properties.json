@@ -6044,6 +6044,7 @@
     "id": "111",
     "title": "Дом со SPA и панорамной террасой в Коктобе",
     "type": "villa",
+    "hiddenFromCatalog": true,
     "type_label": "Дом",
     "location": "Медеуский район, мкр. Коктобе, ул. Мангистауская",
     "map_url": "https://yandex.ru/map-widget/v1/?um=constructor%3Aa93ee022bb41808c12b55d8fa8e0f413de64460f1fd31b3f892bee7d06c24ac3&source=constructor",
