@@ -91,7 +91,7 @@ div.estate-hero-line.estate-actions{display:flex}
 .estate-card:hover{transform:translateY(-6px);box-shadow:0 28px 60px -20px rgba(15,42,68,.28)}
 .estate-card:hover::after{transform:scaleX(1)}
 .estate-card-image img{transition:transform 1.4s var(--lux-ease)}
-.estate-card:hover .estate-photo-preview:where(:not([data-portrait])) img{transform:scale(1.06)}
+.estate-card:hover .estate-photo-preview:where([data-portrait="false"]) img{transform:scale(1.06)}
 .estate-card-image::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,30,51,.35),transparent 45%);opacity:0;transition:opacity .7s var(--lux-ease);pointer-events:none}
 .estate-card:hover .estate-card-image::after{opacity:1}
 .estate-card .estate-eyebrow{color:var(--estate-gold)}
@@ -136,9 +136,7 @@ div.estate-hero-line.estate-actions{display:flex}
 .estate-viewing-card{border-top-color:#6FA8FF}
 .estate-description-conditions,.estate-features-panel{border-left-color:#6FA8FF}
 .estate-equipment-details summary:focus-visible{outline-color:#6FA8FF}
-.estate-main-photo img{transition:transform 1.4s var(--lux-ease)!important}
-.estate-main-photo:hover :where(.estate-photo-preview:not([data-portrait])) img{transform:scale(1.03)}
-.estate-thumbnails>div{transition:opacity .4s,border-color .4s}
+
 .estate-cta-button{display:flex;width:100%;align-items:center;justify-content:center;min-height:54px;padding:16px 20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center;transition:background .4s var(--lux-ease),box-shadow .4s,transform .4s var(--lux-ease)}
 .estate-cta-button:hover{transform:translateY(-2px)}
 .estate-cta-whatsapp{background:#1FA855;color:#fff;box-shadow:0 12px 26px -10px rgba(31,168,85,.6)}
@@ -207,7 +205,7 @@ div.estate-hero-line.estate-actions{display:flex}
 @media(prefers-reduced-motion:reduce){
  .estate-hero>img,.estate-hero-line,.estate-page,.estate-page-heading h1,.estate-scroll-cue,.estate-scroll-cue span{animation:none!important}
  .js-reveal [data-reveal]{opacity:1!important;transform:none!important}
- .estate-card:hover,.estate-card:hover .estate-card-image img,.estate-main-photo:hover img,.estate-split-photo:hover img{transform:none!important}
+ .estate-card:hover,.estate-card:hover .estate-card-image img,.estate-split-photo:hover img{transform:none!important}
 }
 .estate-viewing-card h3{font-size:20px;margin-bottom:16px}
 
@@ -224,7 +222,7 @@ div.estate-hero-line.estate-actions{display:flex}
 .estate-header-inner{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .estate-mobile-menu{max-height:calc(100vh - 88px);max-height:calc(100dvh - 88px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
 .estate-mobile-menu nav{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-@media(hover:none){.estate-main-photo:hover img{transform:none}}
+
 @media(max-height:500px) and (orientation:landscape){
  .estate-site-header{padding-top:max(4px,env(safe-area-inset-top,0px));padding-bottom:4px}
  .estate-header-inner{min-height:44px}
@@ -234,8 +232,8 @@ div.estate-hero-line.estate-actions{display:flex}
  .estate-detail{padding-top:56px}
  .estate-gallery-section{padding-top:12px}
  .estate-main-photo{height:clamp(160px,calc(100svh - 132px),360px);aspect-ratio:auto;background:var(--estate-paper)}
- .estate-main-photo img{object-fit:contain}
- .estate-main-photo:hover img{transform:none}
+ .estate-main-photo .estate-photo-preview img{object-fit:contain}
+
  .estate-hero{height:auto;min-height:100svh;padding-top:110px;padding-bottom:100px}
  .estate-hero h1{font-size:clamp(32px,5vw,44px)}
  .estate-scroll-cue{display:none}
