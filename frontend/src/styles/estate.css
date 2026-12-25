@@ -33,8 +33,32 @@
 .estate-card{display:flex;flex-direction:column;background:#fff;color:var(--estate-ink);min-width:0;border:1px solid var(--estate-line);transition:box-shadow .2s}
 .estate-card:hover{box-shadow:0 12px 28px #0F2A4412}
 .estate-card-image{aspect-ratio:4/3;position:relative;overflow:hidden;background:#E2E8F0}
-.estate-card-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.estate-card:hover img{transform:scale(1.035)}
+.estate-photo-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.estate-photo-preview img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.estate-photo-preview[data-portrait] img { object-fit: contain; }
+
+/* Reuse the loaded photo for soft side panels without changing the grid. */
+.estate-photo-preview[data-portrait]::before {
+  content: '';
+  position: absolute;
+  inset: -36px;
+  background: var(--photo-background) center / cover no-repeat;
+  filter: blur(18px) brightness(.78) saturate(.8);
+  pointer-events: none;
+}
 .estate-status{position:absolute;top:16px;left:16px;padding:7px 10px;background:#ffffffed;font-size:9px;text-transform:uppercase;letter-spacing:.12em}
 .estate-card-body{padding:25px;display:flex;flex-direction:column;flex:1}
 .estate-card .estate-eyebrow{color:var(--estate-gold);display:flex;justify-content:space-between;gap:10px}

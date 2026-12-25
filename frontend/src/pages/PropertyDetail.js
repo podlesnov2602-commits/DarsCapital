@@ -7,6 +7,7 @@ import GoogleMapEmbed from '../components/GoogleMapEmbed';
 import NotFoundPage from './NotFoundPage';
 import propertiesData from '../data/properties.json';
 import { FavoriteButton } from '../components/Favorites';
+import PropertyPhoto from '../components/PropertyPhoto';
 import PropertyCard from '../components/PropertyCard';
 import PropertyDescription from '../components/PropertyDescription';
 import PropertySpecifications from '../components/PropertySpecifications';
@@ -90,11 +91,7 @@ const PropertyDetail = () => {
                 aria-label="Открыть фотогалерею"
                 onClick={() => setIsFullscreenGalleryOpen(true)}
               >
-                <img
-                  src={property.images[activeImage]}
-                  alt={property.title}
-                  className="w-full h-full object-cover transition-transform duration-700"
-                />
+                <PropertyPhoto src={property.images[activeImage]} alt={property.title} loading="eager" />
                 <span className="absolute top-4 left-4 bg-white/90 px-4 py-1 text-xs uppercase tracking-wider font-semibold">
                   {statusLabel(property)}
                 </span>
@@ -115,7 +112,7 @@ const PropertyDetail = () => {
                   onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveImage(index); } }}
                   onClick={() => setActiveImage(index)}
                 >
-                  <img src={img} alt={`Фото объекта ${index + 1}`} loading="lazy" className="w-full h-full object-cover" />
+                  <PropertyPhoto src={img} alt={`Фото объекта ${index + 1}`} />
                 </div>
               ))}
             </div>
