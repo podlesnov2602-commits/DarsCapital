@@ -7,7 +7,7 @@ import GoogleMapEmbed from '../components/GoogleMapEmbed';
 import NotFoundPage from './NotFoundPage';
 import propertiesData from '../data/properties.json';
 import { FavoriteButton } from '../components/Favorites';
-import PropertyPhoto from '../components/PropertyPhoto';
+import PropertyPhoto, { GalleryThumbnail } from '../components/PropertyPhoto';
 import PropertyCard from '../components/PropertyCard';
 import PropertyDescription from '../components/PropertyDescription';
 import PropertySpecifications from '../components/PropertySpecifications';
@@ -18,6 +18,8 @@ const PropertyDetail = () => {
   const { id } = useParams();
   const [property, setProperty] = useState(null);
   const [activeImage, setActiveImage] = useState(0);
+  const [displayed, setDisplayed] = useState(null);
+  const [failed, setFailed] = useState(() => new Set());
   const [isFullscreenGalleryOpen, setIsFullscreenGalleryOpen] = useState(false);
 
   useEffect(() => {
@@ -26,6 +28,8 @@ const PropertyDetail = () => {
     if (foundProperty) {
       setProperty(foundProperty);
       setActiveImage(0);
+      setDisplayed(null);
+      setFailed(new Set());
       setIsFullscreenGalleryOpen(false);
     }
   }, [id]);
@@ -57,6 +61,8 @@ const PropertyDetail = () => {
   }
 
 
+  const frame = displayed ?? { index: 0, src: property.images[0] };
+  const failedToLoad = failed.has(property.images[activeImage]);
   const propertyTypeConfig = {
     apartment: { label: 'Апартаменты', path: '/apartments' },
     villa: { label: 'Вилла', path: '/villas' },
@@ -82,7 +88,7 @@ const PropertyDetail = () => {
       <section className="estate-gallery-section bg-muted pb-12 pt-8">
         <div className="container mx-auto px-4 md:px-8">
           <nav className="estate-breadcrumb" aria-label="Навигация"><Link to="/">Главная</Link><span>/</span><Link to={currentPropertyType.path}>{currentPropertyType.label}</Link></nav>
-<div className="estate-gallery-grid grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="estate-gallery-grid grid grid-cols-1 lg:grid-cols-12 gap-4">
             {/* Main Image */}
             <div className="estate-main-photo lg:col-span-9 h-[400px] md:h-[600px] relative overflow-hidden">
               <button
@@ -91,29 +97,29 @@ const PropertyDetail = () => {
                 aria-label="Открыть фотогалерею"
                 onClick={() => setIsFullscreenGalleryOpen(true)}
               >
-                <PropertyPhoto src={property.images[activeImage]} alt={property.title} loading="eager" />
+                <PropertyPhoto src={frame.src} portrait={frame.portrait} alt={property.title} loading="eager" />
                 <span className="absolute top-4 left-4 bg-white/90 px-4 py-1 text-xs uppercase tracking-wider font-semibold">
                   {statusLabel(property)}
                 </span>
-                <span className="estate-gallery-caption">Открыть галерею · {property.images.length} фото</span>
+                <span className="estate-gallery-caption">
+                  {failedToLoad ? 'Фото недоступно' : `Открыть галерею · ${property.images.length} фото`}
+                </span>
               </button>
               <FavoriteButton property={property} />
             </div>
 
             {/* Thumbnails */}
-            <div className="estate-thumbnails lg:col-span-3 flex lg:flex-col gap-4 overflow-x-auto lg:overflow-y-auto h-auto lg:h-[600px] pb-4 lg:pb-0 scrollbar-hide">
-              {property.images.map((img, index) => (
-                <div
-                  key={index}
-                  className={`flex-shrink-0 w-32 lg:w-full h-24 lg:h-[140px] cursor-pointer border-2 transition-all ${
-                    activeImage === index ? 'border-accentblue opacity-100' : 'border-transparent opacity-60 hover:opacity-100'
-                  }`}
-                  role="button" tabIndex={0} aria-label={`Фото ${index + 1}`} aria-pressed={activeImage === index}
-                  onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveImage(index); } }}
-                  onClick={() => setActiveImage(index)}
-                >
-                  <PropertyPhoto src={img} alt={`Фото объекта ${index + 1}`} />
-                </div>
+            <div className="estate-thumbnails lg:col-span-3 scrollbar-hide">
+              {property.images.map((src, index) => (
+                <GalleryThumbnail
+                  key={`${index}-${src}`}
+                  src={src}
+                  index={index}
+                  selected={activeImage === index}
+                  onSelect={setActiveImage}
+                  onReady={setDisplayed}
+                  onFailure={url => setFailed(previous => new Set(previous).add(url))}
+                />
               ))}
             </div>
           </div>
@@ -150,15 +156,14 @@ const PropertyDetail = () => {
           </button>
 
           <ZoomablePhoto
-            key={activeImage}
-            src={property.images[activeImage]}
+            src={frame.src}
             alt={property.title}
             onPrevious={goToPreviousImage}
             onNext={goToNextImage}
           />
 
           <div className="estate-lightbox-counter">
-            {activeImage + 1} / {property.images.length}
+            {failedToLoad ? 'Фото недоступно' : `${frame.index + 1} / ${property.images.length}`}
           </div>
         </div>, document.body
       )}

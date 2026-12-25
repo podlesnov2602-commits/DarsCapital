@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 
 const initialView = { scale: 1, x: 0, y: 0 };
 const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
@@ -22,7 +22,7 @@ export default function ZoomablePhoto({ src, alt, onPrevious, onNext }) {
   const view = useRef(initialView);
   const [position, setPosition] = useState(initialView);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const reset = () => {
       view.current = initialView;
       previous.current = null;
@@ -85,7 +85,7 @@ export default function ZoomablePhoto({ src, alt, onPrevious, onNext }) {
     <div ref={viewport} className="estate-zoomable-photo w-full h-full overflow-hidden touch-none select-none"
       onTouchStart={start} onTouchMove={move} onTouchEnd={end}
       onTouchCancel={() => { previous.current = null; swipeOrigin.current = null; }}>
-      <img ref={image} src={src} alt={alt} draggable={false}
+      <img ref={image} src={src} alt={alt} decoding="sync" draggable={false}
         className="w-full h-full object-contain"
         style={{ transform: `translate(${position.x}px, ${position.y}px) scale(${position.scale})` }} />
     </div>
