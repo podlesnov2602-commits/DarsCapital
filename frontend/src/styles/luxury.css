@@ -91,7 +91,7 @@ div.estate-hero-line.estate-actions{display:flex}
 .estate-card:hover{transform:translateY(-6px);box-shadow:0 28px 60px -20px rgba(15,42,68,.28)}
 .estate-card:hover::after{transform:scaleX(1)}
 .estate-card-image img{transition:transform 1.4s var(--lux-ease)}
-.estate-card:hover .estate-card-image img{transform:scale(1.06)}
+.estate-card:hover .estate-photo-preview:where(:not([data-portrait])) img{transform:scale(1.06)}
 .estate-card-image::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,30,51,.35),transparent 45%);opacity:0;transition:opacity .7s var(--lux-ease);pointer-events:none}
 .estate-card:hover .estate-card-image::after{opacity:1}
 .estate-card .estate-eyebrow{color:var(--estate-gold)}
@@ -137,7 +137,7 @@ div.estate-hero-line.estate-actions{display:flex}
 .estate-description-conditions,.estate-features-panel{border-left-color:#6FA8FF}
 .estate-equipment-details summary:focus-visible{outline-color:#6FA8FF}
 .estate-main-photo img{transition:transform 1.4s var(--lux-ease)!important}
-.estate-main-photo:hover img{transform:scale(1.03)}
+.estate-main-photo:hover :where(.estate-photo-preview:not([data-portrait])) img{transform:scale(1.03)}
 .estate-thumbnails>div{transition:opacity .4s,border-color .4s}
 .estate-cta-button{display:flex;width:100%;align-items:center;justify-content:center;min-height:54px;padding:16px 20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center;transition:background .4s var(--lux-ease),box-shadow .4s,transform .4s var(--lux-ease)}
 .estate-cta-button:hover{transform:translateY(-2px)}

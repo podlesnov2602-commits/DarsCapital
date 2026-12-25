@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { briefFacts, formatPrice, isRental, typeLabel, statusLabel } from '../lib/property';
+import PropertyPhoto from './PropertyPhoto';
 import { FavoriteButton } from './Favorites';
 
 export default function PropertyCard({ property: p, index = 0 }) {
@@ -9,7 +10,7 @@ export default function PropertyCard({ property: p, index = 0 }) {
     <article className="estate-card" data-reveal style={{ '--reveal-i': index % 3 }}>
       <Link to={`/property/${p.id}`} className="estate-card-link">
         <div className="estate-card-image">
-          <img src={p.images?.[0]} alt={p.title} loading="lazy" decoding="async" />
+          <PropertyPhoto src={p.images?.[0]} alt={p.title} />
           <span className="estate-photo-count">{p.images?.length || 0} фото</span>
           {statusLabel(p) && <span className="estate-status">{statusLabel(p)}</span>}
         </div>
