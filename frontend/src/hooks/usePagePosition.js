@@ -90,19 +90,28 @@ export default function usePagePosition(pathname) {
     const entry = key + ':' + pathname;
     const saved = readPosition(entry);
     let suspended = null;
-    let active = true;
 
     restore(saved);
-    // Web fonts can reflow a long grid. Never pull a visitor back after they scroll.
-    if (saved?.card && document.fonts) {
-      const start = window.scrollY;
+    // Font swaps can shift the browser's scroll anchor even on a detail page.
+    // Correct that shift once, unless the visitor has already taken control.
+    const inputEvents = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+    let pending = Boolean(saved?.y && document.fonts);
+    const cancelCorrection = () => {
+      if (!pending) return;
+      pending = false;
+      inputEvents.forEach(type => window.removeEventListener(type, cancelCorrection));
+    };
+    if (pending) {
+      inputEvents.forEach(type => window.addEventListener(type, cancelCorrection, { passive: true }));
       document.fonts.ready.then(() => {
-        if (active && !suspended && window.scrollY === start) restore(saved);
+        if (pending) restore(saved);
+        cancelCorrection();
       });
     }
 
     const suspend = () => {
       if (suspended) return;
+      cancelCorrection();
       suspended = remember(entry);
     };
     const resume = () => {
@@ -120,7 +129,7 @@ export default function usePagePosition(pathname) {
     window.addEventListener('pageshow', resume);
     document.addEventListener('click', beforeLink, true);
     return () => {
-      active = false;
+      cancelCorrection();
       document.removeEventListener('visibilitychange', visibility);
       window.removeEventListener('pagehide', suspend);
       window.removeEventListener('pageshow', resume);

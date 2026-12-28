@@ -16,6 +16,7 @@ afterEach(() => {
   window.history.replaceState(null, '');
   sessionStorage.removeItem('dars:last-position');
   delete document.visibilityState;
+  delete document.fonts;
   document.querySelector('[data-property-id]')?.remove();
 });
 
@@ -88,4 +89,16 @@ test('reload keeps the latest reading position even if history was frozen before
   window.history.replaceState({ key: 'fresh' }, '');
   renderHook(() => usePagePosition('/property/127'));
   expect(window.scrollY).toBe(0);
+});
+
+test.each([false, true])('corrects font shifts unless the visitor took control (%s)', async interacted => {
+  window.history.replaceState({ key: 'detail', darsView: { position: { y: 1560 } } }, '');
+  let loaded;
+  document.fonts = { ready: new Promise(resolve => { loaded = resolve; }) };
+  renderHook(() => usePagePosition('/property/127'));
+  if (interacted) window.dispatchEvent(new Event('wheel'));
+  window.scrollY = 1612;
+  loaded();
+  await document.fonts.ready;
+  expect(window.scrollY).toBe(interacted ? 1612 : 1560);
 });
