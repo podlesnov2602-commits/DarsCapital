@@ -14,6 +14,7 @@ afterEach(() => {
   window.scrollTo = originalScrollTo;
   window.scrollY = originalY;
   window.history.replaceState(null, '');
+  sessionStorage.removeItem('dars:last-position');
   delete document.visibilityState;
   document.querySelector('[data-property-id]')?.remove();
 });
@@ -70,5 +71,21 @@ test('a missing card falls back to pixels and a new route starts at the top', ()
   expect(window.scrollY).toBe(820);
   window.history.replaceState({ key: 'new' }, '');
   page.rerender('/property/124');
+  expect(window.scrollY).toBe(0);
+});
+
+test('reload keeps the latest reading position even if history was frozen before pagehide', () => {
+  const page = renderHook(() => usePagePosition('/property/127'));
+  const frozen = window.history.state;
+  window.scrollY = 1760;
+  window.dispatchEvent(new Event('pagehide'));
+  page.unmount();
+  window.history.replaceState(frozen, '');
+  window.scrollY = 0;
+  const reload = renderHook(() => usePagePosition('/property/127'));
+  expect(window.scrollY).toBe(1760);
+  reload.unmount();
+  window.history.replaceState({ key: 'fresh' }, '');
+  renderHook(() => usePagePosition('/property/127'));
   expect(window.scrollY).toBe(0);
 });

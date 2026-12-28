@@ -55,10 +55,40 @@ function restore(saved) {
   }
 }
 
+// During a reload Chrome can commit the old history state before pagehide.
+// Keep one last position per tab as a fallback, scoped to the same entry.
+const tabKey = 'dars:last-position';
+
+function readPosition(entry) {
+  try {
+    const last = JSON.parse(sessionStorage.getItem(tabKey));
+    if (last?.entry === entry && Number.isFinite(last.position?.y)) return last.position;
+  } catch {
+    // Storage may be disabled or contain invalid data.
+  }
+  return window.history.state?.darsView?.position;
+}
+
+function remember(entry) {
+  const current = position();
+  saveView({ position: current });
+  try {
+    sessionStorage.setItem(tabKey, JSON.stringify({ entry, position: current }));
+  } catch {
+    // Live tabs can still restore from memory.
+  }
+  return current;
+}
+
 export default function usePagePosition(pathname) {
   useLayoutEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
-    const saved = window.history.state?.darsView?.position;
+    const state = window.history.state;
+    // React Router supplies a key for links, but not for the initial direct visit.
+    const key = state?.key || state?.darsView?.entryId || String(Date.now());
+    if (!state?.key && !state?.darsView?.entryId) saveView({ entryId: key });
+    const entry = key + ':' + pathname;
+    const saved = readPosition(entry);
     let suspended = null;
     let active = true;
 
@@ -73,8 +103,7 @@ export default function usePagePosition(pathname) {
 
     const suspend = () => {
       if (suspended) return;
-      suspended = position();
-      saveView({ position: suspended });
+      suspended = remember(entry);
     };
     const resume = () => {
       if (!suspended || document.visibilityState === 'hidden') return;
@@ -83,7 +112,7 @@ export default function usePagePosition(pathname) {
     };
     const visibility = () => document.visibilityState === 'hidden' ? suspend() : resume();
     const beforeLink = event => {
-      if (event.target.closest?.('a[href]')) saveView({ position: position() });
+      if (event.target.closest?.('a[href]')) remember(entry);
     };
 
     document.addEventListener('visibilitychange', visibility);
