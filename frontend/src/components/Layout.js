@@ -2,6 +2,7 @@ import React, { useState, useEffect, useLayoutEffect } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X, Star, Instagram, Phone, Mail } from 'lucide-react';
 import { useFavorites } from './Favorites';
+import usePagePosition from '../hooks/usePagePosition';
 import useReveal from '../hooks/useReveal';
 import QuizPopup from './QuizWidget';
 
@@ -12,15 +13,9 @@ const Layout = () => {
   const { items } = useFavorites();
   const favoritesTitle = items.length ? `Избранное (${items.length})` : 'Избранное';
   useReveal(location.pathname);
-  // The router handles scrolling itself: the browser must not put a page back at its old position.
-  useEffect(() => {
-    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
-  }, []);
-  // Every new page opens at its top. `instant` overrides `scroll-behavior: smooth` on <html>,
-  // whose animation was cut short when the new page mounted and left it near the bottom.
+  usePagePosition(location.pathname);
   useLayoutEffect(() => {
     setIsMenuOpen(false);
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [location.pathname]);
   useEffect(() => {
     let frame = 0;

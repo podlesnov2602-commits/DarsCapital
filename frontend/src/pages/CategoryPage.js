@@ -1,13 +1,15 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { SlidersHorizontal, Search, X } from 'lucide-react';
+import { useEntryState } from '../hooks/usePagePosition';
 import PropertyCard from '../components/PropertyCard';
 import properties from '../data/properties.json';
 import { isLand, knownNumber, inCategory, areaInSquareMetres } from '../lib/property';
 const config={apartment:['Апартаменты','Квартиры и пентхаусы для жизни в ритме города'],villa:['Виллы и резиденции','Дома и резиденции в Алматы и предгорьях'],commerce:['Коммерческая недвижимость','Помещения, здания и земельные участки']};
 const initial={query:'',district:'',minPrice:'',maxPrice:'',minArea:'',kind:'',sort:'desc'};
 export default function CategoryPage({category}){
- const [filters,setFilters]=useState(initial);const [open,setOpen]=useState(false);
+ const [filters,setFilters]=useEntryState('filters',initial);
+ const [open,setOpen]=useEntryState('filtersOpen',false);
  const [title,subtitle]=config[category];
  const filterLabels={query:'Поиск',district:'Район',minPrice:'Цена от',maxPrice:'Цена до',minArea:'Площадь от',kind:'Тип'};
  const activeFilters=Object.entries(filters).filter(([key,value])=>key!=='sort'&&value!=='');

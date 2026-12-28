@@ -1,4 +1,5 @@
-import React, { useId, useState } from 'react';
+import React, { useId } from 'react';
+import { useEntryState } from '../hooks/usePagePosition';
 import {
   ArrowUpFromLine, Bath, BedDouble, Building2, CalendarDays, ChevronDown, DoorOpen,
   Fence, Layers, Map as MapIcon, Maximize, Mountain, MoveVertical, Paintbrush, Ruler,
@@ -24,7 +25,7 @@ const highlights = [
 ];
 
 export default function PropertySpecifications({ property }) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useEntryState('specificationsOpen', false);
   const panelId = useId();
   const rows = [...specifications(property), ...additionalSpecifications(property)];
   const facts = new Map(rows);

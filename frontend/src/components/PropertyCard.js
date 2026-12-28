@@ -7,7 +7,7 @@ import { FavoriteButton } from './Favorites';
 
 export default function PropertyCard({ property: p, index = 0 }) {
   return (
-    <article className="estate-card" data-reveal style={{ '--reveal-i': index % 3 }}>
+    <article className="estate-card" data-property-id={p.id} data-reveal style={{ '--reveal-i': index % 3 }}>
       <Link to={`/property/${p.id}`} className="estate-card-link">
         <div className="estate-card-image">
           <PropertyPhoto src={p.images?.[0]} alt={p.title} />
