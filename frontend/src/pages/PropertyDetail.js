@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useEntryState } from '../hooks/usePagePosition';
 import { createPortal } from 'react-dom';
 import { useParams, Link } from 'react-router-dom';
 import { MapPin, ArrowUpRight, Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
@@ -16,23 +17,13 @@ import { formatPrice, isRental, number, statusLabel, isLand, similarProperties a
 
 const PropertyDetail = () => {
   const { id } = useParams();
-  const [property, setProperty] = useState(null);
+  // Layout keys the page by pathname. Render its full height before restoring scroll.
+  const property = propertiesData.find(p => String(p.id) === id);
+  const [equipmentOpen, setEquipmentOpen] = useEntryState('equipmentOpen', false);
   const [activeImage, setActiveImage] = useState(0);
   const [displayed, setDisplayed] = useState(null);
   const [failed, setFailed] = useState(() => new Set());
   const [isFullscreenGalleryOpen, setIsFullscreenGalleryOpen] = useState(false);
-
-  useEffect(() => {
-    const foundProperty = propertiesData.find(p => String(p.id) === String(id));
-    setProperty(foundProperty || null);
-    if (foundProperty) {
-      setProperty(foundProperty);
-      setActiveImage(0);
-      setDisplayed(null);
-      setFailed(new Set());
-      setIsFullscreenGalleryOpen(false);
-    }
-  }, [id]);
 
   useEffect(() => {
     if (!isFullscreenGalleryOpen) {
@@ -207,7 +198,12 @@ const PropertyDetail = () => {
 
             {/* Features */}
             {property.features && property.features.length > 0 && (
-              <details key={property.id} className="estate-features-panel estate-equipment-details">
+              <details
+                key={property.id}
+                className="estate-features-panel estate-equipment-details"
+                open={equipmentOpen}
+                onToggle={event => setEquipmentOpen(event.currentTarget.open)}
+              >
                 <summary>Оснащение</summary>
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {property.features.map((feature, idx) => (
