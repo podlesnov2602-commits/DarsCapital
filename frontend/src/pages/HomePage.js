@@ -1,4 +1,5 @@
 import React from 'react';
+import '../styles/winter27.css';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ShieldCheck, Compass, KeyRound } from 'lucide-react';
 import heroPhoto from '../assets/hillside-villa-sunset.jpg';
@@ -38,21 +39,66 @@ export function pickFeatured(list) {
  return picked.slice(0, FEATURED_COUNT);
 }
 
+// Midnight in Almaty. Keep the regular hero outside this one holiday season.
+const holidayStart = Date.parse('2026-12-30T00:00:00+05:00');
+const holidayEnd = Date.parse('2027-01-15T00:00:00+05:00');
+
+function useHolidaySeason() {
+ const [now, setNow] = React.useState(Date.now);
+ React.useEffect(() => {
+  const next = now < holidayStart ? holidayStart : holidayEnd;
+  if (now >= next) return;
+  const refresh = () => setNow(Date.now());
+  const timer = window.setTimeout(refresh, Math.max(0, Math.min(next - Date.now(), 2147483647)));
+  document.addEventListener('visibilitychange', refresh);
+  return () => {
+   window.clearTimeout(timer);
+   document.removeEventListener('visibilitychange', refresh);
+  };
+ }, [now]);
+ return now >= holidayStart && now < holidayEnd;
+}
+
+function HolidayHero({ children }) {
+ return <section className="winter27">
+  <div className="winter27-copy">
+   <p className="winter27-year">Алматы <span aria-hidden="true">✦</span> 2027</p>
+   <h1>С Новым<br /><em>годом!</em></h1>
+   <p className="winter27-wish">Пусть дома всегда будет тепло,<br />а за столом собираются любимые.</p>
+   <nav aria-label="Категории недвижимости">{children}</nav>
+  </div>
+  <div className="winter27-card">
+   <img src="/new-year-2027.webp" width="1254" height="1254" fetchPriority="high"
+    alt="Зимняя открытка DARS CAPITAL. Пусть у вашей мечты появится адрес." />
+   <div className="winter27-snow" aria-hidden="true">
+    {Array.from({ length: 36 }, (_, i) => <i key={i} style={{
+     left: (i * 37 % 100) + '%',
+     animationDelay: -(i * 13 % 41) / 10 + 's',
+     animationDuration: 3 + (i % 4) * 0.6 + 's',
+     width: 2 + i % 4,
+    }} />)}
+   </div>
+  </div>
+ </section>;
+}
+
 export default function HomePage() {
+ const holiday = useHolidaySeason();
+ const categoryLinks = <><Link to="/villas" className="estate-button">Виллы</Link><Link to="/apartments" className="estate-button">Апартаменты</Link><Link to="/commerce" className="estate-button">Коммерция</Link></>;
  const available = properties.filter(p => !p.hiddenFromCatalog && p.status === 'available');
  const featured = pickFeatured(properties);
  return <div className="estate-home">
-  <section className="estate-hero">
+  {holiday ? <HolidayHero>{categoryLinks}</HolidayHero> : <section className="estate-hero">
    <img src={heroPhoto} alt="Современная вилла с панорамным остеклением и бассейном на склоне холма в закатном свете" fetchPriority="high" />
    <div className="estate-hero-shade" />
    <div className="estate-hero-content">
     <p className="estate-eyebrow estate-hero-line" style={{ '--i': 0 }}>DARS CAPITAL · Алматы</p>
     <h1><span className="estate-hero-line" style={{ '--i': 1 }}>Превращаем мечту</span><br /><span className="estate-hero-line" style={{ '--i': 2 }}>в <em>адрес</em></span></h1>
     <p className="estate-hero-copy estate-hero-line" style={{ '--i': 3 }}>Частные резиденции, видовые апартаменты и коммерческие объекты Алматы с персональным сопровождением.</p>
-    <div className="estate-actions estate-hero-line" style={{ '--i': 4 }}><Link to="/villas" className="estate-button">Виллы</Link><Link to="/apartments" className="estate-button">Апартаменты</Link><Link to="/commerce" className="estate-button">Коммерция</Link></div>
+    <div className="estate-actions estate-hero-line" style={{ '--i': 4 }}>{categoryLinks}</div>
    </div>
    <a href="#collection" className="estate-scroll-cue" aria-label="Перейти к коллекции"><span /></a>
-  </section>
+  </section>}
 
   <section id="collection" className="estate-section">
    <div className="estate-section-heading" data-reveal><div><p className="estate-eyebrow">ВАШ СЛЕДУЮЩИЙ АДРЕС</p><h2>Недвижимость с характером</h2></div><p>От городской квартиры до частной резиденции.<br />Выберите пространство под свой образ жизни.</p></div>
