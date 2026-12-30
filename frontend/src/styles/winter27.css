@@ -1,0 +1,93 @@
+.estate-home .winter27 {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) min(43vw, 70svh, 680px);
+ align-items: center;
+ gap: 4vw;
+ padding: 124px max(6vw, (100vw - 1380px)/2) 66px;
+ min-height: 92svh;
+ background: radial-gradient(ellipse at 73% 55%, #873a40, transparent 57%),
+             linear-gradient(125deg, #200e16, #530f20 68%, #2e101b);
+ color: #fff5e8;
+}
+.winter27 .winter27-year {
+ display: flex;
+ gap: 16px;
+ align-items: center;
+ font-size: 12px;
+ text-transform: uppercase;
+ letter-spacing: .28em;
+ color: #f2d49f;
+}
+.winter27-year::before { content: ""; width: 48px; height: 1px; background: currentColor; }
+.winter27 .winter27-copy h1 {
+ color: inherit;
+ font: 400 clamp(64px, 7.6vw, 128px)/.98 Georgia, "Times New Roman", serif;
+ letter-spacing: -.045em;
+ margin: 28px 0;
+}
+.winter27 h1 em { color: #f7d69f; font-weight: 400; }
+.winter27 .winter27-wish { font-size: clamp(16px, 1.4vw, 21px); line-height: 1.6; color: #ffede0; }
+.winter27 nav { display: flex; gap: 10px; margin-top: 36px; flex-wrap: wrap; }
+.winter27 nav .estate-button {
+ color: inherit;
+ border: 1px solid #eecda488;
+ padding: 14px clamp(10px, 1.3vw, 24px);
+ background: transparent;
+ font-size: 11px;
+ letter-spacing: .1em;
+ min-height: 46px;
+}
+.winter27 nav .estate-button::before { background: #ffe8c3; }
+.winter27 nav .estate-button:is(:hover,:focus-visible) { background: #ffe8c3; color: #420e1c; }
+.winter27-card {
+ position: relative;
+ outline: 1px solid #ebc588a8;
+ outline-offset: 8px;
+ box-shadow: 0 25px 70px #17040980;
+}
+.winter27-card img { display: block; width: 100%; height: auto; }
+.winter27-snow {
+ position: absolute;
+ inset: 0 0 60%;
+ overflow: hidden;
+ pointer-events: none;
+ mask-image: linear-gradient(#000 70%, transparent);
+}
+.winter27-snow i {
+ position: absolute;
+ top: -6px;
+ aspect-ratio: 1;
+ border-radius: 50%;
+ background: white;
+ box-shadow: 0 0 4px #fff9;
+ animation: winter27-fall linear infinite;
+}
+@keyframes winter27-fall {
+ from { transform: translate(-8px, 0); opacity: .9; }
+ to { transform: translate(14px, min(18vw, 30svh, 290px)); opacity: .25; }
+}
+@media (max-width: 950px) {
+ .estate-home .winter27 {
+  grid-template-columns: min(86vw, 460px);
+  justify-content: center;
+  padding: 112px 0 40px;
+  gap: 32px;
+  text-align: center;
+ }
+ .winter27-card { grid-row: 1; outline-offset: 5px; }
+ .winter27 .winter27-year, .winter27 nav { justify-content: center; }
+ .winter27-year::before { display: none; }
+ .winter27 .winter27-copy h1 { font-size: clamp(34px, 10vw, 54px); margin: 12px 0; }
+ .winter27 h1 br { display: none; }
+ .winter27 h1 em { margin-left: .2em; }
+ .winter27 .winter27-wish { font-size: clamp(13px, 3.65vw, 16px); }
+ .winter27 nav { margin-top: 22px; gap: 6px; }
+ .winter27 nav .estate-button { flex: auto; font-size: 10px; padding: 12px 6px; letter-spacing: .04em; }
+ .winter27-snow i { animation-name: winter27-mobile-fall; }
+}
+@keyframes winter27-mobile-fall {
+ to { transform: translate(12px, min(38vw, 200px)); opacity: .25; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .winter27-snow { display: none; }
+}
