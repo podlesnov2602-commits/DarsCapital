@@ -18,45 +18,7 @@
  font-size: clamp(16px, 1.3vw, 20px);
  line-height: 1.65;
 }
-.winter27 .winter27-open {
- display: inline-flex;
- gap: 10px;
- align-items: center;
- color: #c3e0ff;
- font-size: 14px;
- padding: 12px 0;
- margin-top: 12px;
- background: none;
- border: 0;
- cursor: pointer;
-}
-.winter27-open:hover { text-decoration: underline; text-underline-offset: 5px; }
 .winter27 .estate-actions { margin-top: 28px; }
-.winter27 dialog {
- position: fixed;
- margin: auto;
- padding: 0;
- border: 0;
- width: min(90vw, 82svh, 640px);
- aspect-ratio: 1;
- background: #0a1e33;
-}
-.winter27 dialog::backdrop { background: #04162bdd; backdrop-filter: blur(7px); }
-.winter27 dialog img { width: 100%; display: block; }
-.winter27 dialog button {
- position: absolute;
- top: 10px;
- right: 10px;
- background: #051b36cf;
- color: white;
- width: 44px;
- height: 44px;
- display: grid;
- place-items: center;
- border-radius: 50%;
- border: 1px solid #ffffff66;
- cursor: pointer;
-}
 .winter27-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .winter27-snow i {
  position: absolute;
@@ -77,7 +39,6 @@
  .winter27 .estate-hero-content { margin: 0 auto; }
  .estate-hero.winter27 h1 { font-size: clamp(32px, 9.1vw, 54px); margin: 14px 0; }
  .winter27 .estate-hero-copy { max-width: 470px; font-size: 15px; }
- .winter27 .winter27-open { font-size: 13px; }
  .estate-hero.winter27 .estate-actions { max-width: 100%; flex-direction: row; gap: 8px; margin-top: 18px; }
  .estate-hero.winter27 .estate-button { min-width: 0; padding: 14px 6px; flex: 1 0 auto; letter-spacing: .06em; font-size: 10px; }
  .winter27-snow { height: 52%; }

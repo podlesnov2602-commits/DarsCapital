@@ -1,7 +1,7 @@
 import React from 'react';
 import '../styles/winter27.css';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ShieldCheck, Compass, KeyRound, Mail, X } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck, Compass, KeyRound } from 'lucide-react';
 import heroPhoto from '../assets/hillside-villa-sunset.jpg';
 import PropertyCard from '../components/PropertyCard';
 import properties from '../data/properties.json';
@@ -60,7 +60,6 @@ function useHolidaySeason() {
 }
 
 function HolidayHero({ children }) {
- const card = React.useRef(null);
  return <section className="estate-hero winter27">
   <img src="/winter-2027.jpg" alt="" fetchPriority="high" />
   <div className="estate-hero-shade" />
@@ -76,17 +75,8 @@ function HolidayHero({ children }) {
    <p className="estate-eyebrow">DARS CAPITAL · 2027</p>
    <h1>С Новым <em>годом!</em></h1>
    <p className="estate-hero-copy">Пусть в новом году будет больше добрых новостей, долгих разговоров с близкими и счастливых вечеров дома.</p>
-   <button type="button" className="winter27-open" aria-haspopup="dialog" onClick={() => card.current.showModal()}>
-    <Mail size={18} strokeWidth={1.5} aria-hidden="true" /> Открытка от команды DARS CAPITAL
-   </button>
    <div className="estate-actions">{children}</div>
   </div>
-  <dialog ref={card} aria-label="Новогодняя открытка DARS CAPITAL" onClick={e => {
-   if (e.target === e.currentTarget) card.current.close();
-  }}>
-   <img src="/new-year-2027.webp" alt="Пусть у вашей мечты появится адрес. DARS CAPITAL" loading="lazy" />
-   <button type="button" aria-label="Закрыть открытку" onClick={() => card.current.close()}><X size={22} /></button>
-  </dialog>
  </section>;
 }
 
