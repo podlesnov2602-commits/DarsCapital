@@ -177,12 +177,20 @@ export function QuizWidget({ onComplete, embedded = false }) {
 
 const DONE_KEY = "dars_quiz_done";
 const CLOSED_KEY = "dars_quiz_closed_at";
-const SUPPRESS_MS = 24 * 60 * 60 * 1000; // не всплывать 24 ч после закрытия
+const SEEN_KEY = "dars_quiz_seen";
 const DELAY_MS = 50 * 1000;              // таймер появления
 const SCROLL_TRIGGER = 0.5;              // доля прокрутки
 
 function ls(key) { try { return localStorage.getItem(key); } catch (_) { return null; } }
-function lsSet(key, val) { try { localStorage.setItem(key, val); } catch (_) {} }
+function lsSet(key, val) {
+  try { localStorage.setItem(key, val); return true; }
+  catch (_) { return false; }
+}
+
+// Respect dismissals from the previous version, even if they are older than a day.
+function hasSeenQuiz() {
+  return Boolean(ls(SEEN_KEY) || ls(CLOSED_KEY) || ls(DONE_KEY));
+}
 
 export default function QuizPopup() {
   const [mode, setMode] = useState("hidden"); // hidden | open | button
@@ -190,10 +198,7 @@ export default function QuizPopup() {
   const dialog = useRef(null);
   useEffect(() => {
     if (!isQuizDomain()) return;
-    const done = ls(DONE_KEY);
-    const closedAt = Number(ls(CLOSED_KEY) || 0);
-    const recentlyClosed = closedAt && Date.now() - closedAt < SUPPRESS_MS;
-    if (done || recentlyClosed) { setMode("button"); return; }
+    if (hasSeenQuiz()) { setMode("button"); return; }
 
     let fired = false;
     const open = () => {
@@ -202,7 +207,13 @@ export default function QuizPopup() {
       cleanup();
       // Don't interrupt a fullscreen gallery or cover an open navigation menu.
       const busy = document.querySelector('[aria-modal="true"], .estate-mobile-menu:not([hidden])');
-      setMode(busy ? "button" : "open");
+      // Another tab may have shown the quiz while this tab was waiting.
+      // If persistence is blocked, keep the quiz available on demand only.
+      if (busy || hasSeenQuiz() || !lsSet(SEEN_KEY, "1")) {
+        setMode("button");
+        return;
+      }
+      setMode("open");
     };
 
     const timer = setTimeout(open, DELAY_MS);
@@ -235,7 +246,7 @@ export default function QuizPopup() {
   }, [mode]);
 
   if (!isQuizDomain() || mode === "hidden") return null;
-  const close = () => { lsSet(CLOSED_KEY, String(Date.now())); setMode("button"); };
+  const close = () => setMode("button");
 
   const overlay = {
     position: "fixed", inset: 0, margin: 0, width: "100%", height: "100%", maxWidth: "none", maxHeight: "none",
@@ -269,7 +280,7 @@ export default function QuizPopup() {
         </dialog>
       )}
       {mode === "button" && (
-        <button style={fab} onClick={() => setMode("open")}>Подобрать объект</button>
+        <button style={fab} onClick={() => { lsSet(SEEN_KEY, "1"); setMode("open"); }}>Подобрать объект</button>
       )}
     </>
   );
