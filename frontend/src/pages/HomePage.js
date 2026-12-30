@@ -1,7 +1,7 @@
 import React from 'react';
 import '../styles/winter27.css';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ShieldCheck, Compass, KeyRound } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck, Compass, KeyRound, Mail, X } from 'lucide-react';
 import heroPhoto from '../assets/hillside-villa-sunset.jpg';
 import PropertyCard from '../components/PropertyCard';
 import properties from '../data/properties.json';
@@ -60,25 +60,33 @@ function useHolidaySeason() {
 }
 
 function HolidayHero({ children }) {
- return <section className="winter27">
-  <div className="winter27-copy">
-   <p className="winter27-year">Алматы <span aria-hidden="true">✦</span> 2027</p>
-   <h1>С Новым<br /><em>годом!</em></h1>
-   <p className="winter27-wish">Пусть дома всегда будет тепло,<br />а за столом собираются любимые.</p>
-   <nav aria-label="Категории недвижимости">{children}</nav>
+ const card = React.useRef(null);
+ return <section className="estate-hero winter27">
+  <img src="/winter-2027.jpg" alt="" fetchPriority="high" />
+  <div className="estate-hero-shade" />
+  <div className="winter27-snow" aria-hidden="true">
+   {Array.from({ length: 52 }, (_, i) => <i key={i} style={{
+    left: (i * 37 % 100) + '%',
+    animationDelay: -(i * 17 % 100) / 10 + 's',
+    animationDuration: 9 + (i % 6) * 1.4 + 's',
+    width: 1 + i % 3,
+   }} />)}
   </div>
-  <div className="winter27-card">
-   <img src="/new-year-2027.webp" width="1254" height="1254" fetchPriority="high"
-    alt="Зимняя открытка DARS CAPITAL. Пусть у вашей мечты появится адрес." />
-   <div className="winter27-snow" aria-hidden="true">
-    {Array.from({ length: 36 }, (_, i) => <i key={i} style={{
-     left: (i * 37 % 100) + '%',
-     animationDelay: -(i * 13 % 41) / 10 + 's',
-     animationDuration: 3 + (i % 4) * 0.6 + 's',
-     width: 2 + i % 4,
-    }} />)}
-   </div>
+  <div className="estate-hero-content">
+   <p className="estate-eyebrow">DARS CAPITAL · 2027</p>
+   <h1>С Новым <em>годом!</em></h1>
+   <p className="estate-hero-copy">Пусть в новом году будет больше добрых новостей, долгих разговоров с близкими и счастливых вечеров дома.</p>
+   <button type="button" className="winter27-open" aria-haspopup="dialog" onClick={() => card.current.showModal()}>
+    <Mail size={18} strokeWidth={1.5} aria-hidden="true" /> Открытка от команды DARS CAPITAL
+   </button>
+   <div className="estate-actions">{children}</div>
   </div>
+  <dialog ref={card} aria-label="Новогодняя открытка DARS CAPITAL" onClick={e => {
+   if (e.target === e.currentTarget) card.current.close();
+  }}>
+   <img src="/new-year-2027.webp" alt="Пусть у вашей мечты появится адрес. DARS CAPITAL" loading="lazy" />
+   <button type="button" aria-label="Закрыть открытку" onClick={() => card.current.close()}><X size={22} /></button>
+  </dialog>
  </section>;
 }
 
